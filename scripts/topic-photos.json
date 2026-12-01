@@ -202,7 +202,7 @@
       "control room",
       "emergency operations"
     ],
-    "count": 4
+    "count": 6
   },
   {
     "slug": "cash-and-voucher-assistance",
@@ -500,7 +500,8 @@
       "digital transformation",
       "enterprise software",
       "business technology"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "disaster-risk-resilience-and-emergency-management",
@@ -527,7 +528,8 @@
       "sustainability",
       "green energy",
       "solar farm"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "economics-policy-and-public-sector-management",
@@ -668,6 +670,9 @@
     "topic": "Facilities, Assets & Property",
     "queries": [
       "office building",
+      "building maintenance",
+      "facility management",
+      "modern office interior",
       "commercial building",
       "real estate",
       "skyscraper",
@@ -796,7 +801,8 @@
       "compliance",
       "business documents",
       "boardroom"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "hr-analytics-and-people-data",
@@ -1299,8 +1305,11 @@
     "slug": "public-investment-management-and-fiscal-risk",
     "topic": "Public investment management & fiscal risk",
     "queries": [
-      "infrastructure",
       "government building",
+      "parliament building",
+      "infrastructure construction",
+      "bridge construction",
+      "infrastructure",
       "road construction",
       "railway",
       "bridge"
@@ -1362,8 +1371,10 @@
     "slug": "public-sector-performance-and-service-delivery",
     "topic": "Public-sector performance & service delivery",
     "queries": [
-      "public service",
       "government office",
+      "public service",
+      "town hall",
+      "civil servants",
       "service counter",
       "queue",
       "service desk"
@@ -1393,12 +1404,13 @@
     "slug": "real-estate-investment-and-housing-finance",
     "topic": "Real estate investment & housing finance",
     "queries": [
-      "housing",
-      "real estate",
       "apartment building",
+      "housing estate",
+      "real estate",
+      "residential building",
+      "housing",
       "houses",
-      "apartment",
-      "housing estate"
+      "apartment"
     ]
   },
   {
@@ -1603,7 +1615,7 @@
       "whiteboard",
       "chart"
     ],
-    "count": 4
+    "count": 6
   },
   {
     "slug": "strategic-sourcing-supplier-and-third-party-risk",
@@ -1635,7 +1647,8 @@
       "technology",
       "artificial intelligence",
       "cyber security"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "time-productivity-and-hybrid-work",
@@ -1650,8 +1663,11 @@
     "slug": "treasury-cash-and-debt-management",
     "topic": "Treasury, cash & debt management",
     "queries": [
-      "treasury",
       "banknotes",
+      "bank vault",
+      "coins money",
+      "financial district",
+      "treasury",
       "finance",
       "coins",
       "bank"
@@ -1707,7 +1723,7 @@
       "telecommunication tower",
       "server network cables"
     ],
-    "count": 4
+    "count": 6
   },
   {
     "slug": "financial-and-investment-analytics",
@@ -1724,12 +1740,18 @@
     "slug": "security-operations-and-threat-defence",
     "topic": "Security operations & threat defence",
     "queries": [
+      "computer security",
+      "cybersecurity",
+      "network security",
+      "security camera",
+      "hacker",
+      "computer monitors office",
       "cyber security",
       "security operations center",
       "padlock keyboard",
       "computer hacker"
     ],
-    "count": 2
+    "count": 4
   },
   {
     "slug": "iot-edge-and-smart-systems",
@@ -1740,7 +1762,7 @@
       "circuit board",
       "smart home device"
     ],
-    "count": 2
+    "count": 4
   },
   {
     "slug": "ai-engineering-mlops-and-intelligent-systems",
@@ -1806,7 +1828,7 @@
       "smartphone app",
       "software developer"
     ],
-    "count": 4
+    "count": 6
   },
   {
     "slug": "entrepreneurship-and-small-business-management",
@@ -1817,7 +1839,7 @@
       "market stall",
       "shop owner"
     ],
-    "count": 4
+    "count": 8
   },
   {
     "slug": "industry-and-sector-analytics",
