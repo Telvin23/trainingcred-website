@@ -36,7 +36,7 @@ export function useCourseDetail(course) {
       summary: current.summary,
       outcomes: current.outcomes,
       audience: current.audience,
-      modules: current.modules.map((t) => ({ title: t, text: '' })),
+      modules: current.modules.map((t) => (typeof t === 'string' ? { title: t, text: '' } : { title: t.title, text: t.text || '' })),
     }),
   }
 }

@@ -1,4 +1,4 @@
-# Fills src\assets\topics with 2 photos for each of the 169 course topics (scripts\topic-photos.json).
+# Fills src\assets\topics with photos for each course topic (2, or "count" in the json) (scripts\topic-photos.json).
 # Courses imported from trainingcred.com use their topic's photo unless they have their own in src\assets\courses.
 # Openverse first (free licences: CC0, public domain, CC BY), Wikimedia Commons as fallback.
 # Safe to run again: topics that already have their photos are skipped. Credits go to image-credits.csv.
@@ -56,11 +56,12 @@
   foreach ($t in $topics) {
     $n++
     $have = @(Get-ChildItem $dir -Filter "$($t.slug)--*.jpg" -ErrorAction SilentlyContinue).Count
-    if ($have -ge $PER_TOPIC) { continue }
+    $want = if ($t.count) { [int]$t.count } else { $PER_TOPIC }
+    if ($have -ge $want) { continue }
     Write-Host ("[{0}/{1}] {2}" -f $n, $topics.Count, $t.topic)
     $next = $have + 1
     foreach ($q in $t.queries) {
-      if ($next -gt $PER_TOPIC) { break }
+      if ($next -gt $want) { break }
       # 1) Openverse
       $res = $null
       if (-not $script:ovBlocked) { Start-Sleep -Milliseconds 1500; $res = Get-Json ('https://api.openverse.org/v1/images/?q=' + [uri]::EscapeDataString($q) + '&license=cc0,pdm,by&size=large&mature=false&page_size=20') }
@@ -81,7 +82,7 @@
         }
       }
       foreach ($r in $cands) {
-        if ($next -gt $PER_TOPIC) { break }
+        if ($next -gt $want) { break }
         if ($used[$r.id]) { continue }
         $out = Join-Path $dir "$($t.slug)--$next.jpg"
         if (Save-Photo $r.url $out) {
@@ -93,11 +94,11 @@
         }
       }
     }
-    if ($next -le $PER_TOPIC) { $short += $t.topic }
+    if ($next -le $want) { $short += $t.topic }
   }
   Write-Host ""
   Write-Host "$added topic photos added to src\assets\topics" -ForegroundColor Cyan
   $none = @($topics | Where-Object { @(Get-ChildItem $dir -Filter "$($_.slug)--*.jpg" -ErrorAction SilentlyContinue).Count -eq 0 } | ForEach-Object { $_.topic })
-  Write-Host ("Topics with 2 photos: " + ($topics.Count - $short.Count) + " | with 1 photo: " + ($short.Count - $none.Count) + " | with none: " + $none.Count) -ForegroundColor Cyan
+  Write-Host ("Topics with all their photos: " + ($topics.Count - $short.Count) + " | with 1 photo: " + ($short.Count - $none.Count) + " | with none: " + $none.Count) -ForegroundColor Cyan
   if ($none.Count) { Write-Host "Topics with no photo yet (their courses borrow a photo from the same focus area):" -ForegroundColor Yellow; $none | ForEach-Object { Write-Host "   $_" } }
 }
