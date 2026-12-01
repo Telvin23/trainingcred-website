@@ -25,7 +25,7 @@ export const CATEGORIES = [
   { slug: 'records-knowledge-management', tint: ['#0B5A86', '#115E59'], name: 'Records, Information & Knowledge Management', icon: 'Archive', intro: 'Records and archives, information governance and knowledge management.' },
 ]
 
-// region decides the currency shown: KE cities in KSh, the rest in USD.
+// region groups the cities (Kenya / international); all fees are in USD.
 export const CITIES = [
   { slug: 'nairobi', name: 'Nairobi', country: 'Kenya', region: 'KE' },
   { slug: 'mombasa', name: 'Mombasa', country: 'Kenya', region: 'KE' },

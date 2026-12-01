@@ -276,7 +276,7 @@ export function Footer() {
             <SocialIcons />
           </div>
           {[
-            ['Focus areas', CATEGORIES.slice(0, 6).map((c) => [`/categories/${c.slug}`, c.name]).concat([['/courses', 'All courses']])],
+            ['Focus areas', [...CATEGORIES.filter((c) => c.slug === 'ict-digital-ai' || c.slug === 'data-analytics-bi'), ...CATEGORIES.slice(0, 6)].map((c) => [`/categories/${c.slug}`, c.name]).concat([['/courses', 'All courses']])],
             ['Destinations', CITIES.slice(0, 7).map((c) => [`/cities/${c.slug}`, `${c.name}, ${c.country}`]).concat([['/destinations', 'All destinations']])],
             ['Company', [['/about', 'About us'], ['/for-teams', 'For Teams'], ['/advisory', 'Advisory'], ['/calendar', 'Calendar'], ['/faq', 'FAQ'], ['/contact', 'Contact']]],
           ].map(([h, links]) => (

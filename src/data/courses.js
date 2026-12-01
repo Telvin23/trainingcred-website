@@ -1,8 +1,8 @@
 // COURSE CATALOGUE
 // Course titles and URL slugs are taken from the current trainingcred.com (so old Google links can be
 // redirected to the same course). Outlines are written for this site; dates follow the monthly pattern
-// of the live site (5 or 10 days, Monday start). Fees: live online KSh 70,000 / 140,000 and Cairo/Dubai
-// USD 4,200 come from the live site; other classroom fees are estimates to confirm (see FEES below).
+// of the live site (5 or 10 days, Monday start). Fees (Dec 2026): classroom USD 1,350 in every city and
+// live online USD 600 per participant, the same for 5 and 10 days (see FEES below).
 import { cityBySlug } from './catalog.js'
 import WESKILL from './weskill-courses.json'
 import TC from './tc-index.json'
@@ -360,12 +360,14 @@ for (let d = new Date(Date.UTC(2026, 10, 23)); d < Date.UTC(2027, 6, 1); d.setUT
 const iso = (d) => d.toISOString().slice(0, 10)
 const addDays = (d, n) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() + n); return x }
 
-// Fees per participant. online + premium(USD 4,200) seen on the live site; KE and INT classroom fees: CONFIRM
+// Fees per participant (Dec 2026): classroom USD 1,350 in every city, live online USD 600, any length.
+const CLASSROOM = { currency: 'USD', amount: 1350 }
+const ONLINE = { currency: 'USD', amount: 600 }
 const FEES = {
-  online: { 5: { currency: 'KES', amount: 70000 }, 10: { currency: 'KES', amount: 140000 } },
-  KE: { 5: { currency: 'KES', amount: 85000 }, 10: { currency: 'KES', amount: 170000 } },
-  INT: { 5: { currency: 'USD', amount: 2500 }, 10: { currency: 'USD', amount: 4500 } },
-  premium: { 5: { currency: 'USD', amount: 4200 }, 10: { currency: 'USD', amount: 7800 } },
+  online: { 5: ONLINE, 10: ONLINE },
+  KE: { 5: CLASSROOM, 10: CLASSROOM },
+  INT: { 5: CLASSROOM, 10: CLASSROOM },
+  premium: { 5: CLASSROOM, 10: CLASSROOM },
 }
 const PREMIUM = new Set(['dubai', 'cairo'])
 
