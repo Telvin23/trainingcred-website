@@ -53,6 +53,32 @@ export function checkAdmin(req) {
   return a.length === b.length && timingSafeEqual(a, b)
 }
 
+// Only forms on our own site may post (blocks other websites and most bots). Extra hosts: ALLOWED_ORIGINS="https://a.com,https://b.com"
+export function originAllowed(req) {
+  const o = String(req.headers.origin || '')
+  if (!o) return true // same-origin requests from some browsers and server-side tools send no Origin
+  let host
+  try { host = new URL(o).hostname } catch { return false }
+  const extra = String(process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)
+  return host === 'weskilltraininginstitute.education' || host.endsWith('.weskilltraininginstitute.education') ||
+    host === String(req.headers.host || '').split(':')[0] || /^trainingcred-website[a-z0-9-]*\.vercel\.app$/.test(host) ||
+    host === 'localhost' || extra.includes(o)
+}
+
+// Simple per-instance limiter: at most `max` hits per `ms` for one key (IP).
+const BUCKETS = new Map()
+export function limited(key, max, ms) {
+  const now = Date.now()
+  const hits = (BUCKETS.get(key) || []).filter((t) => now - t < ms)
+  if (hits.length >= max) { BUCKETS.set(key, hits); return true }
+  hits.push(now); BUCKETS.set(key, hits)
+  if (BUCKETS.size > 5000) BUCKETS.clear()
+  return false
+}
+// read-only check: has this key already used up its allowance?
+export function isLimited(key, max, ms) { const now = Date.now(); return (BUCKETS.get(key) || []).filter((t) => now - t < ms).length >= max }
+export const clientIp = (req) => String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
+
 export const clip = (v, n = 300) => (v == null || v === '' ? null : String(v).trim().slice(0, n))
 
 export async function readJson(req) {

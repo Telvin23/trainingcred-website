@@ -79,7 +79,7 @@ export default function EnquiryForm({ type, extra = {}, fields = [], submitLabel
           <span>We could not send this right now. Please <a href={state.wa} target="_blank" rel="noopener noreferrer" className="font-bold">send it on WhatsApp</a> or email <a href={`mailto:${SITE.email}`} className="font-bold">{SITE.email}</a>.</span>
         </div>
       )}
-      <p className="m-0 text-[13px] text-faint">We use your details only to respond to this request. See our <a href="/privacy">privacy notice</a>.</p>
+      <p className="m-0 text-[13px] text-faint">We use your details only to respond to this request and manage your booking. See our <a href="/privacy">privacy policy</a>.</p>
       <button type="submit" className={`btn-primary ${compact ? 'w-full' : 'self-start'}`} disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Sending...' : submitLabel}</button>
     </form>
   )

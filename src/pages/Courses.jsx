@@ -14,7 +14,10 @@ export function useHydrated() {
   return h
 }
 
-const norm = (s) => s.toLowerCase().normalize('NFKD')
+// lower case, no accents, punctuation as spaces: "Power-BI" and "power bi" match the same way
+const norm = (s) => ' ' + String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9#+]+/g, ' ').trim() + ' '
+// short words (AI, BI, HR, ICT) must match a whole word; longer ones match the start of a word
+const hit = (hay, w) => hay.includes(w.length <= 3 ? ` ${w} ` : ` ${w}`)
 const HAY = new WeakMap()
 const hayOf = (c) => {
   let h = HAY.get(c)
@@ -23,7 +26,8 @@ const hayOf = (c) => {
 }
 const KEYS = ['q', 'category', 'where', 'format', 'month']
 const PAGE = 18
-const TOPICS = ['Leadership', 'Finance', 'Procurement', 'Project management', 'Monitoring', 'Data', 'Power BI', 'Excel', 'Python', 'AI', 'Communication', 'Governance', 'Supply chain', 'Risk', 'Customer', 'Strategy']
+// a topic is a search word, or (ICT) a shortcut to a whole focus area
+const TOPICS = ['Leadership', 'Finance', 'Procurement', 'Project management', 'Monitoring', 'Data', { label: 'ICT', category: 'ict-digital-ai' }, 'Power BI', 'Excel', 'Python', 'AI', 'Cybersecurity', 'Communication', 'Governance', 'Supply chain', 'Risk', 'Customer', 'Strategy']
 const SORTS = [['date', 'Soonest date'], ['fee-asc', 'Fee: low to high'], ['fee-desc', 'Fee: high to low'], ['az', 'Title: A to Z']]
 // ordering only: put USD and KES fees on one scale
 const feeValue = (f) => (f ? (f.currency === 'USD' ? f.amount * 130 : f.amount) : Infinity)
@@ -40,22 +44,23 @@ export function CourseListing({ fixed = {}, showFilters = true }) {
   const [shown, setShown] = useState(PAGE)
   const months = useMemo(() => [...new Set(allSessions().map((s) => monthKey(s.start)))].slice(0, 12), [])
 
-  const set = (k, v) => {
+  const set = (k, v) => setMany({ [k]: v })
+  const setMany = (o) => {
     const p = new URLSearchParams(params)
-    if (v) p.set(k, v); else p.delete(k)
+    for (const [k, v] of Object.entries(o)) { if (v) p.set(k, v); else p.delete(k) }
     setParams(p, { replace: true, preventScrollReset: true })
     setShown(PAGE)
   }
 
   // One pass that can ignore a filter, so each sidebar list shows "how many if I pick this"
   const run = (flt, skip) => {
-    const words = skip === 'q' ? [] : norm(flt.q).split(/\s+/).filter(Boolean)
+    const words = skip === 'q' ? [] : norm(flt.q).split(' ').filter(Boolean)
     const out = []
     for (const c of COURSES) {
       if (skip !== 'category' && flt.category && c.category !== flt.category) continue
       if (words.length) {
         const hay = hayOf(c)
-        if (!words.every((w) => hay.includes(w))) continue
+        if (!words.every((w) => hit(hay, w))) continue
       }
       const wf = skip === 'where' ? '' : flt.where, ff = skip === 'format' ? '' : flt.format, mf = skip === 'month' ? '' : flt.month
       const ss = upcoming(c).filter((s) =>
@@ -174,8 +179,10 @@ export function CourseListing({ fixed = {}, showFilters = true }) {
           <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:flex-wrap sm:px-0">
             <span className="mr-1 flex-none text-[14px] text-faint">Popular topics:</span>
             {TOPICS.map((t) => {
-              const on = norm(f.q) === norm(t)
-              return <button key={t} type="button" aria-pressed={on} onClick={() => set('q', on ? '' : t)} className={`min-h-9 flex-none rounded-full border px-3.5 text-[13px] font-medium transition ${on ? 'border-[#F59E0B] bg-[#F59E0B] text-[#111827]' : 'border-line bg-surface text-muted hover:border-[#F59E0B]/60 hover:text-fg'}`}>{t}</button>
+              const label = typeof t === 'string' ? t : t.label
+              const on = typeof t === 'string' ? norm(f.q) === norm(t) : f.category === t.category && !f.q
+              const pick = () => (typeof t === 'string' ? set('q', on ? '' : t) : setMany({ category: on ? '' : t.category, q: '' }))
+              return <button key={label} type="button" aria-pressed={on} onClick={pick} className={`min-h-9 flex-none rounded-full border px-3.5 text-[13px] font-medium transition ${on ? 'border-[#F59E0B] bg-[#F59E0B] text-[#111827]' : 'border-line bg-surface text-muted hover:border-[#F59E0B]/60 hover:text-fg'}`}>{label}</button>
             })}
           </div>
         )}

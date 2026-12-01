@@ -6,9 +6,12 @@ import { db, ensureSchema, send } from '../_lib.js'
 export default async function handler(req, res) {
   const secret = process.env.CRON_SECRET
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) return send(res, 401, { message: 'Unauthorised' })
-  if (!process.env.RESEND_API_KEY) return send(res, 200, { ok: true, skipped: 'RESEND_API_KEY not set' })
   await ensureSchema()
   const q = db()
+  // retention (see /privacy): bookings that went ahead 7 years, everything else 2 years
+  await q`DELETE FROM enquiries WHERE (status IN ('paid', 'attended') AND created_at < now() - interval '7 years')
+    OR (status NOT IN ('paid', 'attended') AND created_at < now() - interval '2 years')`
+  if (!process.env.RESEND_API_KEY) return send(res, 200, { ok: true, skipped: 'RESEND_API_KEY not set' })
   const rows = await q`SELECT ref, type, status, name, organisation, phone, course_title, topic, session_label, participants, fee_total, assigned_to, follow_up_on::text AS follow_up_on, created_at
     FROM enquiries WHERE status IN ('new','contacted','confirmed','invoiced') AND follow_up_on IS NOT NULL
     AND follow_up_on <= (now() AT TIME ZONE 'Africa/Nairobi')::date ORDER BY follow_up_on, created_at`

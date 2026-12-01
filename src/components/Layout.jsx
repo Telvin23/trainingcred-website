@@ -297,7 +297,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-5 text-[13px] text-faint sm:px-10">
           <span>&copy; {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</span>
-          <span className="flex flex-wrap gap-x-5"><Link to="/terms" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Privacy</Link><Link to="/photo-credits" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Photo credits</Link><a href="/sitemap.xml" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Sitemap</a></span>
+          <span className="flex flex-wrap gap-x-5"><Link to="/terms" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Privacy policy</Link><Link to="/photo-credits" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Photo credits</Link><a href="/sitemap.xml" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Sitemap</a></span>
         </div>
       </div>
     </footer>

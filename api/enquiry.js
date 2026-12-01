@@ -1,21 +1,20 @@
 // POST /api/enquiry  - saves a booking / quote / brochure / contact / advisory request and emails staff.
-import { db, ensureSchema, makeRef, clip, readJson, send } from './_lib.js'
+import { db, ensureSchema, makeRef, clip, readJson, send, originAllowed, limited, clientIp } from './_lib.js'
 
 const TYPES = new Set(['booking', 'team', 'brochure', 'contact', 'advisory'])
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const recent = new Map() // simple per-instance throttle: max 5 per minute per IP
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { ok: false, message: 'Method not allowed' })
+  if (!originAllowed(req)) return send(res, 403, { ok: false, message: 'Forbidden' })
+  if (!/application\/json/i.test(String(req.headers['content-type'] || ''))) return send(res, 415, { ok: false, message: 'Invalid request' })
   let b
   try { b = await readJson(req) } catch { return send(res, 400, { ok: false, message: 'Invalid request' }) }
   if (b.website) return send(res, 200, { ok: true, ref: 'TC-OK' }) // honeypot: pretend success
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || null
-  const now = Date.now()
-  const hits = (recent.get(ip) || []).filter((t) => now - t < 60000)
-  if (hits.length >= 5) return send(res, 429, { ok: false, message: 'Too many requests, please wait a minute' })
-  recent.set(ip, [...hits, now])
+  const ip = clientIp(req)
+  // at most 5 requests a minute and 20 a day from one address
+  if (limited('m:' + ip, 5, 60000) || limited('d:' + ip, 20, 86400000)) return send(res, 429, { ok: false, message: 'Too many requests, please wait a minute' })
 
   const type = TYPES.has(b.type) ? b.type : null
   const name = clip(b.name, 120), email = clip(b.email, 160), phone = clip(b.phone, 40)
@@ -99,7 +98,7 @@ async function acknowledge(r) {
     ${r.course_title ? `<p><b>Course:</b> ${esc(r.course_title)}${r.session_label ? '<br><b>Date:</b> ' + esc(r.session_label) : ''}${r.participants ? '<br><b>Participants:</b> ' + r.participants : ''}${r.fee_total ? '<br><b>Total:</b> ' + esc(r.fee_total) : ''}</p>` : ''}
     <p><b>What happens next:</b> ${NEXT[r.type]}</p>
     <p>Questions? Reply to this email, call +254 759 509615 or <a href="${wa}">WhatsApp us</a>.</p>
-    <p style="color:#4A5A66;font-size:13px">WeSkill Training Institute, Nairobi, Kenya. CPD provider no. 20263.</p></div>`
+    <p style="color:#4A5A66;font-size:13px">WeSkill Training Institute, Nairobi, Kenya. How we use your data: <a href="https://weskilltraininginstitute.education/privacy">privacy policy</a>.</p></div>`
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },

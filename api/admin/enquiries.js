@@ -1,13 +1,17 @@
 // GET   /api/admin/enquiries   latest 2000 requests, each with how many earlier requests the same email made
 // PATCH /api/admin/enquiries   {id, status?, notes?, assigned_to?, follow_up_on?, by?}  every change is added to history
 // Authorization: Bearer <ADMIN_PASSWORD>
-import { db, ensureSchema, checkAdmin, readJson, send, clip } from '../_lib.js'
+import { db, ensureSchema, checkAdmin, readJson, send, clip, limited, isLimited, clientIp } from '../_lib.js'
 
 const STATUSES = new Set(['new', 'contacted', 'confirmed', 'invoiced', 'paid', 'attended', 'cancelled', 'lost'])
 
 export default async function handler(req, res) {
   if (!process.env.ADMIN_PASSWORD) return send(res, 500, { message: 'ADMIN_PASSWORD is not set on the server' })
-  if (!checkAdmin(req)) { await new Promise((r) => setTimeout(r, 600)); return send(res, 401, { message: 'Wrong password' }) }
+  const ip = clientIp(req)
+  // after 10 wrong passwords in 15 minutes this address is locked out for the rest of that window
+  const key = 'admin-fail:' + ip
+  if (isLimited(key, 10, 900000)) return send(res, 429, { message: 'Too many wrong passwords - try again in 15 minutes' })
+  if (!checkAdmin(req)) { limited(key, 10, 900000); await new Promise((r) => setTimeout(r, 800)); return send(res, 401, { message: 'Wrong password' }) }
   try {
     await ensureSchema()
     const q = db()

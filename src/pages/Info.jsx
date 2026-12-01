@@ -149,19 +149,12 @@ export function Legal({ kind }) {
   const privacy = kind === 'privacy'
   return (
     <>
-      <Seo title={privacy ? 'Privacy Notice' : 'Terms and Conditions'} path={privacy ? '/privacy' : '/terms'} description={privacy ? 'How WeSkill collects and uses personal data.' : 'Terms for booking WeSkill courses.'} />
-      <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: privacy ? 'Privacy' : 'Terms', path: privacy ? '/privacy' : '/terms' }]} title={privacy ? 'Privacy notice' : 'Terms and conditions'} />
+      <Seo title={privacy ? 'Privacy Policy' : 'Terms and Conditions'} path={privacy ? '/privacy' : '/terms'} description={privacy ? 'How WeSkill Training Institute collects, uses, protects and keeps your personal data, and your rights under the Kenya Data Protection Act, 2019.' : 'Terms for booking WeSkill courses.'} />
+      <PageHero crumbs={[{ name: 'Home', path: '/' }, { name: privacy ? 'Privacy' : 'Terms', path: privacy ? '/privacy' : '/terms' }]} title={privacy ? 'Privacy policy' : 'Terms and conditions'} />
       <section>
         <div className="wrap py-12"><div className="mx-auto max-w-[820px] text-[16px] leading-[1.75]">
-          <p className="text-sm text-faint">Last updated: November 2026</p>
-          {privacy ? (<>
-            <p>{SITE.legalName} ("WeSkill", "we") of {SITE.address} is the data controller for personal data collected through this website.</p>
-            <h2 className="text-xl font-extrabold">What we collect</h2><p>When you reserve a seat, request a quote or contact us, we collect your name, email, phone number, organisation, job title, country and the details of your request.</p>
-            <h2 className="text-xl font-extrabold">How we use it</h2><p>Only to respond to your request, manage your booking and invoice, and send joining instructions. We do not sell your data. We send course updates only if you ask for them.</p>
-            <h2 className="text-xl font-extrabold">Where it is stored and for how long</h2><p>In a secure, access-controlled database used only by WeSkill staff and the service providers who host it for us. We keep booking records for seven years for accounting and certificate verification, and enquiries that do not lead to a booking for two years.</p>
-            <h2 className="text-xl font-extrabold">Your rights</h2><p>Under the Kenya Data Protection Act, 2019 you can ask to see, correct or delete your data, or object to how we use it. Email {SITE.email} and we will respond within 30 days.</p>
-            <h2 className="text-xl font-extrabold">Cookies</h2><p>We use only the cookies and local storage needed for the site to work, such as remembering light or dark mode.</p>
-          </>) : (<>
+          <p className="text-sm text-faint">Last updated: December 2026</p>
+          {privacy ? <PrivacyPolicy /> : (<>
             <h2 className="text-xl font-extrabold">Bookings</h2><p>A seat is reserved when we confirm it by email. Fees are per participant and are shown in US dollars: USD 1,350 for a classroom course and USD 600 for live online. We send a proforma invoice on reservation; payment is due before the course starts by bank transfer, M-Pesa or card. Organisations can request terms against a purchase order or letter of undertaking.</p>
             <h2 className="text-xl font-extrabold">Changes and cancellations</h2><p>You may send a colleague in your place or move to another date or format at no cost up to 7 days before the start. Cancellations received in writing at least 14 days before the start are refunded less a 10% administration fee. Later cancellations and no-shows are not refunded, but the fee can be used for another course within 12 months.</p>
             <h2 className="text-xl font-extrabold">Course changes</h2><p>We may change a trainer or venue where needed and will tell you in advance. If we cancel a course you can transfer or receive a full refund.</p>
@@ -194,6 +187,96 @@ export function PhotoCredits() {
           </ul>
         )}
       </section>
+    </>
+  )
+}
+
+const H = ({ children }) => <h2 className="mt-10 text-xl font-extrabold">{children}</h2>
+const UL = ({ items }) => <ul className="my-3 flex list-disc flex-col gap-2 pl-6">{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
+
+// Privacy policy written for the Kenya Data Protection Act, 2019. Service providers are the ones this site really uses.
+function PrivacyPolicy() {
+  const mail = <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  return (
+    <>
+      <p>This policy explains what personal data {SITE.legalName} ("WeSkill", "we", "us") collects through this website, why, who we share it with, how we protect it, how long we keep it and the rights you have. It applies to everyone who visits the website or sends us a booking, quote, brochure, advisory or contact request.</p>
+
+      <H>1. Who is responsible for your data</H>
+      <p>{SITE.legalName}, {SITE.address}{SITE.postal ? `, ${SITE.postal}` : ''}, is the data controller. For anything about your personal data, email {mail} (subject: "Data protection") or call {SITE.phone}.</p>
+
+      <H>2. What we collect</H>
+      <p><strong>Information you give us</strong> when you fill in a form:</p>
+      <UL items={[
+        'Your name, email address and phone number.',
+        'Your organisation, job title and country, if you add them.',
+        'The course, date, format, city and number of participants you choose, the fee shown, and who will pay.',
+        'Anything you write in the message box.',
+      ]} />
+      <p><strong>Information collected automatically</strong> when you send a form: your IP address, the page you sent it from, and your browser type. We use these only to prevent spam and abuse and to investigate problems.</p>
+      <p><strong>When you just browse</strong>, we do not use analytics, advertising or tracking cookies, and we do not build profiles of visitors. Our hosting provider keeps short-lived technical logs (such as IP address and pages requested) to run and secure the service.</p>
+      <p>Please do not send us sensitive personal data (for example health, religion or ID numbers) through the website.</p>
+
+      <H>3. Why we use it and our legal basis</H>
+      <UL items={[
+        <>To answer your request, reserve your seat, send a proforma invoice, joining instructions and your certificate: <em>to take steps at your request before a contract and to perform the contract</em>.</>,
+        <>To keep financial and training records and verify certificates: <em>to comply with our legal obligations</em>.</>,
+        <>To follow up on a request you have not completed, keep the website secure and stop spam: <em>our legitimate interests</em>, which we balance against your rights.</>,
+        <>To send course news or offers: <em>only with your consent</em>, which you can withdraw at any time by replying "unsubscribe" or emailing us.</>,
+      ]} />
+      <p>We do not sell or rent your data, and we do not make decisions about you by automated means alone.</p>
+
+      <H>4. Who we share it with</H>
+      <p>Only WeSkill staff who handle bookings can see your request. We also use these service providers, who process data only on our instructions:</p>
+      <UL items={[
+        <><strong>Vercel Inc.</strong> hosts the website and the form service.</>,
+        <><strong>Neon</strong> provides the secure database where requests are stored.</>,
+        <><strong>Resend</strong> delivers the confirmation emails we send you and the notifications our staff receive.</>,
+        <>Our <strong>email provider</strong>, and our bank, M-Pesa or card payment provider when you pay an invoice.</>,
+        <>The <strong>trainer and venue</strong> for your course, who receive only your name and organisation for attendance.</>,
+      ]} />
+      <p>If you choose to contact us on WhatsApp or open a map link, your use of those services is covered by WhatsApp's or Google's own privacy policies. We may disclose data where the law requires it, for example to a regulator or court.</p>
+
+      <H>5. Transfers outside Kenya</H>
+      <p>Some of our service providers store data on servers outside Kenya, including in the United States and the European Union. We use providers that protect data with encryption and contractual safeguards, as required by sections 48 to 50 of the Data Protection Act, 2019.</p>
+
+      <H>6. How we protect your data</H>
+      <UL items={[
+        'The whole website runs over encrypted HTTPS connections, and browsers are told always to use HTTPS.',
+        'Requests are stored in an access-controlled database. The staff page is protected by a password, is not linked from the website and is hidden from search engines.',
+        'Forms check and limit what is sent, block automated spam and limit repeated submissions.',
+        'Security headers stop other websites from loading our pages in a frame or running untrusted code on them.',
+        'We collect only what we need, and our providers encrypt stored data.',
+      ]} />
+      <p>No system is completely secure. If a breach affecting your data happens, we will notify the Office of the Data Protection Commissioner within 72 hours and tell you without delay where the law requires it.</p>
+
+      <H>7. How long we keep it</H>
+      <UL items={[
+        'Bookings that went ahead (paid or attended): 7 years, for accounting, tax and certificate verification.',
+        'Requests that did not lead to a booking: 2 years, then they are deleted automatically.',
+        'Spam and abusive submissions: deleted when found.',
+      ]} />
+
+      <H>8. Your rights</H>
+      <p>Under the Kenya Data Protection Act, 2019 you have the right to:</p>
+      <UL items={[
+        'be told how your data is used (this policy);',
+        'get a copy of the data we hold about you;',
+        'have wrong or incomplete data corrected;',
+        'have your data deleted when we no longer need it;',
+        'object to, or ask us to restrict, how we use it;',
+        'receive your data in a common electronic format (data portability);',
+        'withdraw your consent to marketing at any time.',
+      ]} />
+      <p>Email {mail} to use any of these rights. We may ask you to confirm your identity, and we will reply within 30 days. If you are not satisfied with our answer, you can complain to the Office of the Data Protection Commissioner (ODPC), Kenya: <a href="https://www.odpc.go.ke" target="_blank" rel="noopener noreferrer">www.odpc.go.ke</a>.</p>
+
+      <H>9. Cookies and local storage</H>
+      <p>We do not use advertising, analytics or tracking cookies, so we do not show a cookie banner. The website saves one setting in your browser's local storage, <code>tc-theme</code>, to remember whether you chose light or dark mode. You can clear it at any time in your browser settings. Staff signing in to the booking page store their session in the browser only.</p>
+
+      <H>10. Children</H>
+      <p>Our courses are for working professionals and the website is not aimed at children. We do not knowingly collect data from anyone under 18.</p>
+
+      <H>11. Changes to this policy</H>
+      <p>We will update this page if the way we handle data changes, and show the new date at the top. Important changes will be highlighted on the website.</p>
     </>
   )
 }

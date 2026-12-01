@@ -49,11 +49,327 @@
         {
           "key": "X-Frame-Options",
           "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-/50iYUFq+g/2tweI/MmnQ3wTajEuUayC0W3JQo+u5dQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests"
         }
       ]
     }
   ],
   "redirects": [
+    {
+      "source": "/courses/financial-planning-and-analysis-fpa-training",
+      "destination": "/courses/financial-planning-analysis-fpa",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/financial-planning-and-analysis-fpa-training",
+      "destination": "/courses/financial-planning-analysis-fpa",
+      "permanent": true
+    },
+    {
+      "source": "/courses/digital-forensics-and-incident-response-training",
+      "destination": "/courses/digital-forensics-incident-response",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/digital-forensics-and-incident-response-training",
+      "destination": "/courses/digital-forensics-incident-response",
+      "permanent": true
+    },
+    {
+      "source": "/courses/compliance-with-iso-27001-for-information-security-training",
+      "destination": "/courses/iso-27001-information-security-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/compliance-with-iso-27001-for-information-security-training",
+      "destination": "/courses/iso-27001-information-security-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/courses/data-science-with-python",
+      "destination": "/courses/python-for-data-science",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/data-science-with-python",
+      "destination": "/courses/python-for-data-science",
+      "permanent": true
+    },
+    {
+      "source": "/courses/ux-research-and-usability-testing-training",
+      "destination": "/courses/ux-research-usability-testing",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/ux-research-and-usability-testing-training",
+      "destination": "/courses/ux-research-usability-testing",
+      "permanent": true
+    },
+    {
+      "source": "/courses/leadership-and-people-management-training",
+      "destination": "/courses/leadership-people-management",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/leadership-and-people-management-training",
+      "destination": "/courses/leadership-people-management",
+      "permanent": true
+    },
+    {
+      "source": "/courses/time-management-and-productivity",
+      "destination": "/courses/time-management-productivity",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/time-management-and-productivity",
+      "destination": "/courses/time-management-productivity",
+      "permanent": true
+    },
+    {
+      "source": "/courses/agile-scrum-master-training-course",
+      "destination": "/courses/agile-scrum-master-certification",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/agile-scrum-master-training-course",
+      "destination": "/courses/agile-scrum-master-certification",
+      "permanent": true
+    },
+    {
+      "source": "/courses/influencer-and-affiliate-marketing-training",
+      "destination": "/courses/affiliate-influencer-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/influencer-and-affiliate-marketing-training",
+      "destination": "/courses/affiliate-influencer-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/courses/brand-strategy-and-positioning-training",
+      "destination": "/courses/brand-strategy-positioning",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/brand-strategy-and-positioning-training",
+      "destination": "/courses/brand-strategy-positioning",
+      "permanent": true
+    },
+    {
+      "source": "/courses/financial-planning-and-analysis-training",
+      "destination": "/courses/financial-analysis-and-planning",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/financial-planning-and-analysis-training",
+      "destination": "/courses/financial-analysis-and-planning",
+      "permanent": true
+    },
+    {
+      "source": "/courses/data-warehousing-for-business-intelligence-training",
+      "destination": "/courses/data-warehousing-and-business-intelligence-project-management",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/data-warehousing-for-business-intelligence-training",
+      "destination": "/courses/data-warehousing-and-business-intelligence-project-management",
+      "permanent": true
+    },
+    {
+      "source": "/courses/cybersecurity-data-analytics-training",
+      "destination": "/courses/data-analytics-for-cybersecurity",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/cybersecurity-data-analytics-training",
+      "destination": "/courses/data-analytics-for-cybersecurity",
+      "permanent": true
+    },
+    {
+      "source": "/courses/it-financial-management-and-budgeting-training",
+      "destination": "/courses/it-budgeting-and-financial-management",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/it-financial-management-and-budgeting-training",
+      "destination": "/courses/it-budgeting-and-financial-management",
+      "permanent": true
+    },
+    {
+      "source": "/courses/leadership-emotional-intelligence-training",
+      "destination": "/courses/emotional-intelligence-and-leadership",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/leadership-emotional-intelligence-training",
+      "destination": "/courses/emotional-intelligence-and-leadership",
+      "permanent": true
+    },
+    {
+      "source": "/courses/data-analytics-in-tourism-and-hospitality-training",
+      "destination": "/courses/data-analytics-for-hospitality-and-tourism-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/data-analytics-in-tourism-and-hospitality-training",
+      "destination": "/courses/data-analytics-for-hospitality-and-tourism-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/data-visualization-and-storytelling-training",
+      "destination": "/courses/data-storytelling-and-visualization-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/data-visualization-and-storytelling-training",
+      "destination": "/courses/data-storytelling-and-visualization-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/crisis-management-and-crisis-communication-training",
+      "destination": "/courses/crisis-communication-and-management-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/crisis-management-and-crisis-communication-training",
+      "destination": "/courses/crisis-communication-and-management-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/crisis-communication-management-training",
+      "destination": "/courses/crisis-communication-and-management-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/crisis-communication-management-training",
+      "destination": "/courses/crisis-communication-and-management-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/low-code-and-no-code-application-development-training",
+      "destination": "/courses/low-code-no-code-application-development-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/low-code-and-no-code-application-development-training",
+      "destination": "/courses/low-code-no-code-application-development-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/strategic-foresight-and-scenario-planning-training",
+      "destination": "/courses/scenario-planning-and-strategic-foresight-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/strategic-foresight-and-scenario-planning-training",
+      "destination": "/courses/scenario-planning-and-strategic-foresight-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/battery-energy-storage-systems-training",
+      "destination": "/courses/energy-storage-and-battery-systems-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/battery-energy-storage-systems-training",
+      "destination": "/courses/energy-storage-and-battery-systems-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/port-operations-and-terminal-management-training",
+      "destination": "/courses/port-and-terminal-operations-management-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/port-operations-and-terminal-management-training",
+      "destination": "/courses/port-and-terminal-operations-management-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/school-leadership-and-education-management-training",
+      "destination": "/courses/education-management-and-school-leadership-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/school-leadership-and-education-management-training",
+      "destination": "/courses/education-management-and-school-leadership-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/ai-risk-governance-and-compliance-training",
+      "destination": "/courses/ai-governance-risk-and-compliance-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/ai-risk-governance-and-compliance-training",
+      "destination": "/courses/ai-governance-risk-and-compliance-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/tourism-marketing-and-destination-promotion-training",
+      "destination": "/courses/destination-marketing-and-tourism-promotion-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/tourism-marketing-and-destination-promotion-training",
+      "destination": "/courses/destination-marketing-and-tourism-promotion-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/postgresql-database-and-administration-training",
+      "destination": "/courses/postgresql-database-administration-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/postgresql-database-and-administration-training",
+      "destination": "/courses/postgresql-database-administration-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/business-intelligence-for-growth-training",
+      "destination": "/courses/business-intelligence-for-business-growth-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/business-intelligence-for-growth-training",
+      "destination": "/courses/business-intelligence-for-business-growth-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/business-intelligence-strategy-implementation-training",
+      "destination": "/courses/business-intelligence-strategy-and-implementation-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/business-intelligence-strategy-implementation-training",
+      "destination": "/courses/business-intelligence-strategy-and-implementation-training",
+      "permanent": true
+    },
+    {
+      "source": "/courses/data-pipeline-engineering-training",
+      "destination": "/courses/data-engineering-and-data-pipelines-training",
+      "permanent": true
+    },
+    {
+      "source": "/training-course/data-pipeline-engineering-training",
+      "destination": "/courses/data-engineering-and-data-pipelines-training",
+      "permanent": true
+    },
     {
       "source": "/login",
       "destination": "/",
