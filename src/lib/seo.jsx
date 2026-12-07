@@ -65,7 +65,7 @@ export const orgLd = () => ({
   name: SITE.legalName,
   alternateName: SITE.name,
   url: SITE.url,
-  logo: SITE.url + '/favicon.svg',
+  logo: SITE.url + '/logo-512.png',
   email: SITE.email,
   telephone: SITE.phone,
   address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
