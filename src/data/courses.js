@@ -35,8 +35,8 @@ const C = (slug, title, category, summary, outcomes, audience, modules, opts = {
 })
 
 const RAW = [
-  // ---------- Energy, Water, Climate & Environment
-  C('role-of-ipcc-in-climate-science-and-policy', 'The Role of IPCC in Climate Science and Policy', 'energy-water-climate-environment',
+  // ---------- Energy & Water / Environmental Management & Climate Change
+  C('role-of-ipcc-in-climate-science-and-policy', 'The Role of IPCC in Climate Science and Policy', 'environment-climate',
     'Understand how IPCC assessments are produced, how to read them, and how to turn their findings into policy, programme design and funding proposals.',
     ['Explain how IPCC working groups, assessment reports and summaries for policymakers are produced and approved', 'Read IPCC scenarios, confidence language and regional findings for Africa', 'Use IPCC evidence in policy briefs, NDC updates and national adaptation plans', 'Strengthen climate finance proposals with credible, cited science', 'Communicate climate risk clearly to decision makers'],
     ['Climate and environment officers', 'Policy analysts', 'NGO programme staff', 'Researchers', 'Government planners', 'Climate finance teams'],
@@ -48,7 +48,7 @@ const RAW = [
     ['Energy officers', 'Facility managers', 'Engineers and technicians', 'Project developers', 'County and government planners'],
     [['Energy basics and demand', 'Load profiles, energy audits and efficiency first.'], ['Solar PV and storage', 'System design, components and sizing.'], ['Wind, hydro and hybrid systems', 'When each technology makes sense.'], ['Financing and business models', 'PPAs, leasing, grants and payback.'], ['Delivery and maintenance', 'Procurement, quality, operation and monitoring.']],
     { popular: true, cities: ['kigali', 'nairobi', 'mombasa'] }),
-  C('environmental-recovery-and-ecosystem-restoration-training', 'Environmental Recovery and Ecosystem Restoration', 'energy-water-climate-environment',
+  C('environmental-recovery-and-ecosystem-restoration-training', 'Environmental Recovery and Ecosystem Restoration', 'environment-climate',
     'Design and manage restoration of degraded land, forests, wetlands and watersheds, with communities at the centre.',
     ['Assess degradation and set restoration goals', 'Choose nature-based restoration approaches', 'Engage communities and secure land-use agreements', 'Monitor ecological and social results', 'Access restoration and carbon finance'],
     ['Environment officers', 'Conservation NGOs', 'Forestry and water staff', 'County planners'],

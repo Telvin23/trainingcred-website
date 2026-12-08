@@ -251,7 +251,8 @@
       "solar power plant",
       "drought",
       "tree planting"
-    ]
+    ],
+    "count": 6
   },
   {
     "slug": "climate-related-and-psychosocial-workplace-risk",
@@ -464,7 +465,8 @@
       "farmer smartphone",
       "drone agriculture",
       "smart farming"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "digital-financial-services-payments-and-fintech-risk",
@@ -510,7 +512,8 @@
       "flood disaster",
       "emergency response",
       "disaster relief"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "donor-funded-project-and-grant-management",
@@ -624,7 +627,8 @@
       "wetland",
       "forest",
       "nature reserve"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "excel-and-spreadsheet-mastery",
@@ -945,7 +949,8 @@
       "crop spraying",
       "food safety",
       "vegetable farm"
-    ]
+    ],
+    "count": 4
   },
   {
     "slug": "internal-audit-global-internal-audit-standards",
@@ -1895,5 +1900,15 @@
       "programmer"
     ],
     "count": 2
+  },
+  {
+    "slug": "biodiversity-wildlife-and-natural-resource-conservation",
+    "topic": "Biodiversity, wildlife & natural resource conservation",
+    "queries": [
+      "wildlife conservation ranger",
+      "elephant savanna",
+      "forest conservation"
+    ],
+    "count": 4
   }
 ]
