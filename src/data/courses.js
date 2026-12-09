@@ -1,9 +1,8 @@
 // COURSE CATALOGUE
 // Course titles and URL slugs are taken from the current trainingcred.com (so old Google links can be
 // redirected to the same course). Outlines are written for this site; dates follow the monthly pattern
-// of the live site (5 or 10 days, Monday start). Fees (Dec 2026): classroom USD 1,350 in every city and
-// live online USD 600 per participant, the same for 5 and 10 days (see FEES below).
-import { cityBySlug } from './catalog.js'
+// of the live site (5 or 10 days, Monday start). Fees (Dec 2026): live online USD 600 and classroom USD 1,350
+// in Nairobi; other cities have their own classroom fee (CITY_FEES below). Same fee for 5 and 10 days.
 import WESKILL from './weskill-courses.json'
 import TC from './tc-index.json'
 
@@ -360,16 +359,20 @@ for (let d = new Date(Date.UTC(2026, 10, 23)); d < Date.UTC(2027, 6, 1); d.setUT
 const iso = (d) => d.toISOString().slice(0, 10)
 const addDays = (d, n) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() + n); return x }
 
-// Fees per participant (Dec 2026): classroom USD 1,350 in every city, live online USD 600, any length.
-const CLASSROOM = { currency: 'USD', amount: 1350 }
-const ONLINE = { currency: 'USD', amount: 600 }
-const FEES = {
-  online: { 5: ONLINE, 10: ONLINE },
-  KE: { 5: CLASSROOM, 10: CLASSROOM },
-  INT: { 5: CLASSROOM, 10: CLASSROOM },
-  premium: { 5: CLASSROOM, 10: CLASSROOM },
+// Fees per participant (Dec 2026), USD, the same for 5 and 10 days.
+// Live online: USD 600. Classroom: USD 1,350 in Nairobi; every other city is trainingcred.com's 5-day fee less USD 100.
+const ONLINE_FEE = 600
+const CITY_FEES = {
+  nairobi: 1350,
+  mombasa: 1600, naivasha: 1600, kisumu: 1600,
+  kigali: 1800, kampala: 1800, 'dar-es-salaam': 1800,
+  zanzibar: 2300, 'addis-ababa': 2300,
+  lagos: 2400, accra: 2400, abuja: 2700,
+  pretoria: 3200, johannesburg: 3400, 'cape-town': 3800,
+  dubai: 4000, cairo: 4100,
 }
-const PREMIUM = new Set(['dubai', 'cairo'])
+const usd = (amount) => ({ currency: 'USD', amount })
+export const feeFor = (city) => usd(city ? (CITY_FEES[city] || CITY_FEES.nairobi) : ONLINE_FEE)
 
 function sessionsFor(course, idx, sparse = false) {
   const out = []
@@ -387,8 +390,7 @@ function sessionsFor(course, idx, sparse = false) {
   })
   out.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
   return out.map((s, i) => {
-    const city = s.city ? cityBySlug(s.city) : null
-    const key = s.format === 'online' ? 'online' : PREMIUM.has(s.city) ? 'premium' : city.region
+    const fee = feeFor(s.format === 'online' ? null : s.city)
     const start = new Date(s.start + 'T00:00:00Z')
     return {
       id: `${course.slug}-${s.start}-${s.city || 'online'}`,
@@ -397,8 +399,8 @@ function sessionsFor(course, idx, sparse = false) {
       start: s.start,
       end5: iso(addDays(start, 4)),
       end10: iso(addDays(start, 11)),
-      fee5: FEES[key][5],
-      fee10: FEES[key][10],
+      fee5: fee,
+      fee10: fee,
       n: i,
     }
   })
