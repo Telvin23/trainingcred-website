@@ -16,6 +16,19 @@ export function setConsent(value) {
   if (value === 'yes') loadGa()
 }
 
+// Cloudflare Web Analytics: counts every visit without cookies or browser storage, so it needs no consent banner.
+// The token lives in src/data/site.js (SITE.cfBeacon). Empty = not loaded.
+let cfLoaded = false
+export function loadCf() {
+  if (cfLoaded || !SITE.cfBeacon || typeof window === 'undefined') return
+  cfLoaded = true
+  const s = document.createElement('script')
+  s.defer = true
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: SITE.cfBeacon, spa: true }))
+  document.body.appendChild(s)
+}
+
 export function loadGa() {
   if (loaded || !SITE.gaId || typeof window === 'undefined') return
   loaded = true

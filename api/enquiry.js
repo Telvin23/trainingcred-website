@@ -62,7 +62,7 @@ async function notify(r) {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: process.env.NOTIFY_FROM || 'WeSkill Website <onboarding@resend.dev>',
-      to: (process.env.NOTIFY_EMAIL || 'learn@weskilltraininginstitute.education').split(',').map((s) => s.trim()),
+      to: (process.env.NOTIFY_EMAIL || 'weskilltraininginstitute@gmail.com').split(',').map((s) => s.trim()),
       reply_to: r.email,
       subject: `${LABEL[r.type]}: ${r.name}${r.course_title ? ' - ' + r.course_title : ''} (${r.ref})`,
       html,
@@ -105,7 +105,7 @@ async function acknowledge(r) {
     body: JSON.stringify({
       from: process.env.NOTIFY_FROM || 'WeSkill <onboarding@resend.dev>',
       to: [r.email],
-      reply_to: (process.env.NOTIFY_EMAIL || 'learn@weskilltraininginstitute.education').split(',')[0].trim(),
+      reply_to: (process.env.NOTIFY_EMAIL || 'weskilltraininginstitute@gmail.com').split(',')[0].trim(),
       subject: `We received your request (${r.ref}) - WeSkill`,
       html,
     }),

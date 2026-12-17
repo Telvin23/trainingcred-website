@@ -10,8 +10,9 @@ export const SITE = {
   phone: '+254 187 086397',
   phoneHref: 'tel:+254187086397',
   whatsapp: '254187086397',
-  email: 'learn@weskilltraininginstitute.education',
+  email: 'weskilltraininginstitute@gmail.com',
   gaId: 'G-5SQT28F3PQ', // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty = no analytics, no cookie banner.
+  cfBeacon: '7d047e6575fc4073a124480867d053b4', // Cloudflare Web Analytics token (cookieless visit counter, no banner needed). Empty = off.
   address: 'Nairobi, Kenya',
   addressShort: 'Nairobi, Kenya',
   postal: '', // CONFIRM: WeSkill postal address
