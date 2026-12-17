@@ -68,6 +68,11 @@ for (const r of cfg.redirects || []) {
   const { pattern, dest } = convert(r.source, r.destination)
   L.push(`RewriteRule ${pattern} ${dest} [R=${r.permanent ? 301 : 302},L]`)
 }
+L.push('# old WeSkill site course addresses: /courses/<topic>[-advanced-track|-part-N|-volume-N]-<area> -> /courses/<topic>')
+L.push('# (only when that address is not a real course page and the shorter one is)')
+L.push('RewriteCond %{DOCUMENT_ROOT}/courses/$1.html !-f')
+L.push('RewriteCond %{DOCUMENT_ROOT}/courses/$2.html -f')
+L.push('RewriteRule ^courses/((.+?)(?:-advanced-track|-part-[0-9]+|-volume-[0-9]+)?-(?:personal-development|data-science|technology|marketing|design|business))/?$ /courses/$2 [R=301,L]')
 L.push('# clean URLs: /page.html -> /page, /index -> /')
 L.push('RewriteCond %{THE_REQUEST} \\s/+(.*?/)?index(\\.html)?[\\s?]')
 L.push('RewriteRule ^ /%1 [R=301,L]')
