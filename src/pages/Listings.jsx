@@ -20,7 +20,9 @@ export function Category() {
     <>
       <Seo title={`${cat.name} Training Courses`} path={`/categories/${slug}`} description={`${cat.intro} ${n} courses in classroom, live online and in-house formats, with dates and fees.`}
         jsonLd={[crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: COURSES.filter((c) => c.category === slug).map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/courses/${c.slug}` })) }]} />
-      <PageHero crumbs={crumbs} eyebrow="Focus area" title={`${cat.name} courses`} intro={cat.intro} />
+      <PageHero crumbs={crumbs} eyebrow="Focus area" title={`${cat.name} courses`} intro={cat.intro}>
+        {slug === 'ict-digital-ai' && <Link to="/cyber-security-courses" className="btn-glass">Looking for cyber security? See all cyber security courses<ArrowRight size={17} aria-hidden="true" /></Link>}
+      </PageHero>
       <section><div className="wrap py-10"><CourseListing fixed={{ category: slug }} /></div></section>
     </>
   )

@@ -159,6 +159,7 @@ export function Legal({ kind }) {
             <h2 className="text-xl font-extrabold">Changes and cancellations</h2><p>You may send a colleague in your place or move to another date or format at no cost up to 7 days before the start. Cancellations received in writing at least 14 days before the start are refunded less a 10% administration fee. Later cancellations and no-shows are not refunded, but the fee can be used for another course within 12 months.</p>
             <h2 className="text-xl font-extrabold">Course changes</h2><p>We may change a trainer or venue where needed and will tell you in advance. If we cancel a course you can transfer or receive a full refund.</p>
             <h2 className="text-xl font-extrabold">Certificates</h2><p>CPD-accredited certificates of completion are issued to participants who attend at least 80% of the sessions.</p>
+            <h2 className="text-xl font-extrabold">Photos</h2><p>Some photos on this website are used under Creative Commons licences. The photographers and licences are listed on our <Link to="/photo-credits">photo credits</Link> page.</p>
             <h2 className="text-xl font-extrabold">Contact</h2><p>{SITE.legalName}, {SITE.address}.{SITE.postal ? ` ${SITE.postal}.` : ''} Email {SITE.email}, phone {SITE.phone}.</p>
           </>)}
         </div></div>
@@ -213,7 +214,7 @@ function PrivacyPolicy() {
         'Anything you write in the message box.',
       ]} />
       <p><strong>Information collected automatically</strong> when you send a form: your IP address, the page you sent it from, and your browser type. We use these only to prevent spam and abuse and to investigate problems.</p>
-      <p><strong>When you just browse</strong>, we do not use analytics, advertising or tracking cookies, and we do not build profiles of visitors. Our hosting provider keeps short-lived technical logs (such as IP address and pages requested) to run and secure the service.</p>
+      <p><strong>When you just browse</strong>, we do not use advertising cookies and we do not build profiles of visitors. If you accept analytics cookies, Google Analytics records which pages you visit, roughly where you are (country and city) and the device and browser you use, so we can see which courses people look for. Our hosting provider keeps short-lived technical logs (such as IP address and pages requested) to run and secure the service.</p>
       <p>Please do not send us sensitive personal data (for example health, religion or ID numbers) through the website.</p>
 
       <H>3. Why we use it and our legal basis</H>
@@ -228,16 +229,15 @@ function PrivacyPolicy() {
       <H>4. Who we share it with</H>
       <p>Only WeSkill staff who handle bookings can see your request. We also use these service providers, who process data only on our instructions:</p>
       <UL items={[
-        <><strong>Vercel Inc.</strong> hosts the website and the form service.</>,
-        <><strong>Neon</strong> provides the secure database where requests are stored.</>,
-        <><strong>Resend</strong> delivers the confirmation emails we send you and the notifications our staff receive.</>,
+        <><strong>HostAfrica</strong> hosts the website, the secure database where requests are stored, and the email service that sends your confirmation and our staff notifications.</>,
+        <><strong>Google (Google Analytics)</strong> counts visits to the website, only if you accept analytics cookies (see section 9).</>,
         <>Our <strong>email provider</strong>, and our bank, M-Pesa or card payment provider when you pay an invoice.</>,
         <>The <strong>trainer and venue</strong> for your course, who receive only your name and organisation for attendance.</>,
       ]} />
       <p>If you choose to contact us on WhatsApp or open a map link, your use of those services is covered by WhatsApp's or Google's own privacy policies. We may disclose data where the law requires it, for example to a regulator or court.</p>
 
       <H>5. Transfers outside Kenya</H>
-      <p>Some of our service providers store data on servers outside Kenya, including in the United States and the European Union. We use providers that protect data with encryption and contractual safeguards, as required by sections 48 to 50 of the Data Protection Act, 2019.</p>
+      <p>Some of our service providers store data on servers outside Kenya: our hosting provider may use data centres in other African countries, and Google Analytics data is processed by Google, including in the United States. We use providers that protect data with encryption and contractual safeguards, as required by sections 48 to 50 of the Data Protection Act, 2019.</p>
 
       <H>6. How we protect your data</H>
       <UL items={[
@@ -270,7 +270,7 @@ function PrivacyPolicy() {
       <p>Email {mail} to use any of these rights. We may ask you to confirm your identity, and we will reply within 30 days. If you are not satisfied with our answer, you can complain to the Office of the Data Protection Commissioner (ODPC), Kenya: <a href="https://www.odpc.go.ke" target="_blank" rel="noopener noreferrer">www.odpc.go.ke</a>.</p>
 
       <H>9. Cookies and local storage</H>
-      <p>We do not use advertising, analytics or tracking cookies, so we do not show a cookie banner. The website saves one setting in your browser's local storage, <code>tc-theme</code>, to remember whether you chose light or dark mode. You can clear it at any time in your browser settings. Staff signing in to the booking page store their session in the browser only.</p>
+      <p>We do not use advertising cookies. With your consent, we use Google Analytics cookies (<code>_ga</code> and <code>_ga_*</code>, kept for up to 2 years) to count visits and see which pages are used. They are set only after you press Accept on the cookie banner; if you press Decline, none are set. Your choice is saved in your browser's local storage as <code>ws-consent</code>; clear it to see the banner again and change your mind. You can also opt out with Google's browser add-on at tools.google.com/dlpage/gaoptout. The website also saves one setting in your browser's local storage, <code>tc-theme</code>, to remember whether you chose light or dark mode. You can clear it at any time in your browser settings. Staff signing in to the booking page store their session in the browser only.</p>
 
       <H>10. Children</H>
       <p>Our courses are for working professionals and the website is not aimed at children. We do not knowingly collect data from anyone under 18.</p>

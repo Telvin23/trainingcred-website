@@ -6,6 +6,7 @@ export function allRoutes() {
   return [
     { path: '/', priority: '1.0' },
     { path: '/courses', priority: '0.9' },
+    { path: '/cyber-security-courses', priority: '0.9' },
     { path: '/calendar', priority: '0.8' },
     { path: '/destinations', priority: '0.6' },
     { path: '/for-teams', priority: '0.8' },

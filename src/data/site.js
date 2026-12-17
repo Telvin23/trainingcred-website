@@ -11,6 +11,7 @@ export const SITE = {
   phoneHref: 'tel:+254187086397',
   whatsapp: '254187086397',
   email: 'learn@weskilltraininginstitute.education',
+  gaId: 'G-5SQT28F3PQ', // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty = no analytics, no cookie banner.
   address: 'Nairobi, Kenya',
   addressShort: 'Nairobi, Kenya',
   postal: '', // CONFIRM: WeSkill postal address

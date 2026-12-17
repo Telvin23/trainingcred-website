@@ -6,6 +6,7 @@ import { CATEGORIES, CITIES, REGIONS } from '../data/catalog.js'
 import { COURSES } from '../data/courses.js'
 import { Icon } from './Bits.jsx'
 import LogoMark from './LogoMark.jsx'
+import { gaEnabled, getConsent, setConsent, loadGa } from '../lib/analytics.js'
 
 export const FORMAT_ICON = { classroom: Building2, online: Monitor, masterclass: Mic, webinar: Video, 'in-house': Users, pathways: Route }
 export const formatLink = (slug) => (slug === 'in-house' || slug === 'pathways' ? '/for-teams' : `/courses?format=${slug}`)
@@ -276,7 +277,7 @@ export function Footer() {
             <SocialIcons />
           </div>
           {[
-            ['Focus areas', [...CATEGORIES.filter((c) => c.slug === 'ict-digital-ai' || c.slug === 'data-analytics-bi'), ...CATEGORIES.slice(0, 6)].map((c) => [`/categories/${c.slug}`, c.name]).concat([['/courses', 'All courses']])],
+            ['Focus areas', [...CATEGORIES.filter((c) => c.slug === 'ict-digital-ai' || c.slug === 'data-analytics-bi'), ...CATEGORIES.slice(0, 6)].map((c) => [`/categories/${c.slug}`, c.name]).concat([['/cyber-security-courses', 'Cyber security courses'], ['/courses', 'All courses']])],
             ['Destinations', CITIES.slice(0, 7).map((c) => [`/cities/${c.slug}`, `${c.name}, ${c.country}`]).concat([['/destinations', 'All destinations']])],
             ['Company', [['/about', 'About us'], ['/for-teams', 'For Teams'], ['/advisory', 'Advisory'], ['/calendar', 'Calendar'], ['/faq', 'FAQ'], ['/contact', 'Contact']]],
           ].map(([h, links]) => (
@@ -297,10 +298,32 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-5 text-[13px] text-faint sm:px-10">
           <span>&copy; {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</span>
-          <span className="flex flex-wrap gap-x-5"><Link to="/terms" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Privacy policy</Link><Link to="/photo-credits" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Photo credits</Link><a href="/sitemap.xml" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Sitemap</a></span>
+          <span className="flex flex-wrap gap-x-5"><Link to="/terms" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Privacy policy</Link></span>
         </div>
       </div>
     </footer>
+  )
+}
+
+// Cookie consent for Google Analytics (only shown when SITE.gaId is set and the visitor has not answered yet).
+export function ConsentBanner() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    if (!gaEnabled()) return
+    const c = getConsent()
+    if (c === 'yes') loadGa()
+    else if (c !== 'no') setShow(true)
+  }, [])
+  if (!show) return null
+  const answer = (v) => { setConsent(v); setShow(false) }
+  return (
+    <div role="dialog" aria-label="Cookies" className="glass fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[640px] rounded-2xl p-4 shadow-[var(--glass-shadow)] sm:bottom-5 sm:p-5">
+      <p className="m-0 text-[14.5px] leading-relaxed text-muted">We would like to use Google Analytics cookies to count visits and see which courses people look for, so we can improve the site. Nothing is set unless you accept. See our <Link to="/privacy" className="font-semibold text-fg">privacy policy</Link>.</p>
+      <div className="mt-3 flex gap-2">
+        <button type="button" className="btn-primary" onClick={() => answer('yes')}>Accept</button>
+        <button type="button" className="btn-glass" onClick={() => answer('no')}>Decline</button>
+      </div>
+    </div>
   )
 }
 

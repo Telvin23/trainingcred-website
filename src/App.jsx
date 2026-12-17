@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { Header, Footer, WhatsAppFab } from './components/Layout.jsx'
+import { Header, Footer, WhatsAppFab, ConsentBanner } from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import Courses from './pages/Courses.jsx'
 import Course from './pages/Course.jsx'
@@ -8,6 +8,7 @@ import Book from './pages/Book.jsx'
 import { Category, City, Destinations, Calendar } from './pages/Listings.jsx'
 import { ForTeams, Advisory, About, Contact, Faq, Legal, PhotoCredits } from './pages/Info.jsx'
 import Admin from './pages/Admin.jsx'
+import Cyber from './pages/Cyber.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
@@ -30,6 +31,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/cyber-security-courses" element={<Cyber />} />
           <Route path="/courses/:slug" element={<Course />} />
           <Route path="/book/:slug" element={<Book />} />
           <Route path="/categories/:slug" element={<Category />} />
@@ -50,6 +52,7 @@ export default function App() {
       </main>
       <Footer />
       {!admin && <WhatsAppFab />}
+      {!admin && <ConsentBanner />}
     </>
   )
 }
