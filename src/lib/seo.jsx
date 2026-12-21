@@ -68,7 +68,7 @@ export const orgLd = () => ({
   logo: SITE.url + '/logo-512.png',
   email: SITE.email,
   telephone: SITE.phone,
-  address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Luther Plaza, University Way & Nyerere Road', addressLocality: 'Nairobi', postalCode: '00100', addressCountry: 'KE' },
   ...(SITE.cpd.provider ? { hasCredential: { '@type': 'EducationalOccupationalCredential', name: `CPD Certification Service member, provider no. ${SITE.cpd.provider}` } } : {}),
   sameAs: Object.values(SITE.socials),
 })

@@ -13,10 +13,10 @@ export const SITE = {
   email: 'weskilltraininginstitute@gmail.com',
   gaId: 'G-5SQT28F3PQ', // Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty = no analytics, no cookie banner.
   cfBeacon: '7d047e6575fc4073a124480867d053b4', // Cloudflare Web Analytics token (cookieless visit counter, no banner needed). Empty = off.
-  address: 'Nairobi, Kenya',
+  address: 'Luther Plaza, University Way & Nyerere Road, Nairobi, Kenya',
   addressShort: 'Nairobi, Kenya',
   postal: '', // CONFIRM: WeSkill postal address
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Nairobi+Kenya',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Luther+Plaza+University+Way+Nairobi',
   hours: 'Monday - Friday, 8:00 am - 5:00 pm EAT', // CONFIRM
   trainingHours: '8:30 am - 4:30 pm', // CONFIRM
   // CPD: 20263 is Trainingcred Institute's number, so it is hidden. Put WeSkill's own provider number here to show it again.
@@ -24,7 +24,7 @@ export const SITE = {
   mission: 'To enhance the impact, effectiveness, and efficiency of social and organizational interventions.',
   approach: ['Assess', 'Engage', 'Empower'],
   stats: { categories: 22, topics: 143, cities: 18 },
-  socials: {}, // CONFIRM: WeSkill social pages (Trainingcred's removed)
+  socials: { facebook: 'https://www.facebook.com/profile.php?id=61598100081107', instagram: 'https://www.instagram.com/weskilltraininginstitute/' }, // add linkedin: '...' when the LinkedIn page exists
 }
 
 export const waLink = (text) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text || 'Hello WeSkill, I would like to ask about a course.')}`
