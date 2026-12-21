@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Download, MessageCircle, Clock, Award, Globe, CalendarDays, Monitor, Building2, Users, ArrowUpRight, Check, Phone } from 'lucide-react'
 import { Seo, crumbsLd, faqLd } from '../lib/seo.jsx'
-import { courseBySlug, COURSES } from '../data/courses.js'
+import { courseBySlug, COURSES, feeFor } from '../data/courses.js'
 import { categoryBySlug, cityBySlug } from '../data/catalog.js'
 import { SITE, GENERAL_FAQS, waLink } from '../data/site.js'
 import { upcoming, nextSession, dateRange, money, where, monthLabel, monthKey } from '../lib/util.js'
@@ -69,7 +69,7 @@ export default function Course() {
 
   return (
     <>
-      <Seo title={course.title} path={path} description={`${course.summary || course.topic || ''} ${course.durations.join(' or ')} days, classroom in ${classCities.size} cities or live online${next ? `, next session ${dateRange(next.start, next.end5)}` : ''}.`}
+      <Seo title={course.title.length <= 42 ? `${course.title}${/training|course/i.test(course.title) ? '' : ' Training'} in Nairobi & Online` : course.title} path={path} description={`${course.durations.join(' or ')}-day course: Nairobi ${money(feeFor('nairobi'))} or live online ${money(feeFor(null))}, certificate included${next ? `, next ${dateRange(next.start, next.end5)}` : ''}. ${course.summary || (course.topic ? `${course.topic} training in ${classCities.size} cities.` : '')}`.trim()}
         jsonLd={[courseLd, crumbsLd(crumbs), faqLd(COURSE_FAQS)]} />
 
       {detail && <script type="application/json" id="course-detail" data-slug={course.slug} dangerouslySetInnerHTML={{ __html: detailScript(course.slug, detail) }} />}

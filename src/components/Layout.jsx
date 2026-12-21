@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X, Search, MessageCircle, ChevronRight, Sun, Moon, ArrowRight, Building2, Monitor, Mic, Video, Users, Route, Globe2, Landmark, MapPin, Phone, Mail } from 'lucide-react'
 import { SITE, FORMATS, waLink } from '../data/site.js'
 import { CATEGORIES, CITIES, REGIONS } from '../data/catalog.js'
+import { TOPICS } from '../data/topics.js'
 import { COURSES } from '../data/courses.js'
 import { Icon } from './Bits.jsx'
 import LogoMark from './LogoMark.jsx'
@@ -296,6 +297,12 @@ export function Footer() {
             </div>
           ))}
         </div>
+        <nav aria-label="Popular training topics" className="border-t border-line px-6 py-5 sm:px-10">
+          <h3 className="m-0 mb-3 text-xs font-bold uppercase tracking-[.14em] text-faint">Popular training topics</h3>
+          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-[14px]">
+            {[['/cyber-security-courses', 'Cyber security courses'], ...TOPICS.map((t) => [`/${t.slug}`, t.name])].map(([to, l]) => <li key={to}><Link to={to} className="text-muted no-underline transition hover:text-fg">{l}</Link></li>)}
+          </ul>
+        </nav>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-5 text-[13px] text-faint sm:px-10">
           <span>&copy; {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</span>
           <span className="flex flex-wrap gap-x-5"><Link to="/terms" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Terms</Link><Link to="/privacy" className="inline-flex min-h-10 items-center text-faint no-underline hover:text-fg">Privacy policy</Link></span>

@@ -1,12 +1,14 @@
 // Every URL that gets its own prerendered HTML file (and goes into sitemap.xml).
 import { COURSES } from './data/courses.js'
 import { CATEGORIES, CITIES } from './data/catalog.js'
+import { TOPICS } from './data/topics.js'
 
 export function allRoutes() {
   return [
     { path: '/', priority: '1.0' },
     { path: '/courses', priority: '0.9' },
     { path: '/cyber-security-courses', priority: '0.9' },
+    ...TOPICS.map((t) => ({ path: `/${t.slug}`, priority: '0.9' })),
     { path: '/calendar', priority: '0.8' },
     { path: '/destinations', priority: '0.6' },
     { path: '/for-teams', priority: '0.8' },

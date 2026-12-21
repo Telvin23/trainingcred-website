@@ -9,6 +9,8 @@ import { Category, City, Destinations, Calendar } from './pages/Listings.jsx'
 import { ForTeams, Advisory, About, Contact, Faq, Legal, PhotoCredits } from './pages/Info.jsx'
 import Admin from './pages/Admin.jsx'
 import Cyber from './pages/Cyber.jsx'
+import Topic from './pages/Topic.jsx'
+import { TOPICS } from './data/topics.js'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
@@ -32,6 +34,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/cyber-security-courses" element={<Cyber />} />
+          {TOPICS.map((t) => <Route key={t.slug} path={`/${t.slug}`} element={<Topic t={t} />} />)}
           <Route path="/courses/:slug" element={<Course />} />
           <Route path="/book/:slug" element={<Book />} />
           <Route path="/categories/:slug" element={<Category />} />

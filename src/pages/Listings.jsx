@@ -5,6 +5,7 @@ import { Seo, crumbsLd } from '../lib/seo.jsx'
 import { SITE } from '../data/site.js'
 import { categoryBySlug, cityBySlug, CITIES, CATEGORIES } from '../data/catalog.js'
 import { COURSES } from '../data/courses.js'
+import { TOPICS } from '../data/topics.js'
 import { allSessions, monthKey, monthLabel, dateRange, money, where, categoryName, monShort, dayNum, TODAY } from '../lib/util.js'
 import { PageHero } from '../components/Layout.jsx'
 import { CourseListing } from './Courses.jsx'
@@ -21,7 +22,12 @@ export function Category() {
       <Seo title={`${cat.name} Training Courses`} path={`/categories/${slug}`} description={`${cat.intro} ${n} courses in classroom, live online and in-house formats, with dates and fees.`}
         jsonLd={[crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: COURSES.filter((c) => c.category === slug).map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/courses/${c.slug}` })) }]} />
       <PageHero crumbs={crumbs} eyebrow="Focus area" title={`${cat.name} courses`} intro={cat.intro}>
-        {slug === 'ict-digital-ai' && <Link to="/cyber-security-courses" className="btn-glass">Looking for cyber security? See all cyber security courses<ArrowRight size={17} aria-hidden="true" /></Link>}
+        {(slug === 'ict-digital-ai' || TOPICS.some((t) => t.cats.includes(slug))) && (
+          <div className="flex flex-wrap gap-2">
+            {slug === 'ict-digital-ai' && <Link to="/cyber-security-courses" className="btn-glass">Looking for cyber security? See all cyber security courses<ArrowRight size={17} aria-hidden="true" /></Link>}
+            {TOPICS.filter((t) => t.cats.includes(slug)).map((t) => <Link key={t.slug} to={`/${t.slug}`} className="btn-glass">{t.name}<ArrowRight size={17} aria-hidden="true" /></Link>)}
+          </div>
+        )}
       </PageHero>
       <section><div className="wrap py-10"><CourseListing fixed={{ category: slug }} /></div></section>
     </>
