@@ -235,6 +235,7 @@ function PrivacyPolicy() {
         <>Our <strong>email provider</strong>, and our bank, M-Pesa or card payment provider when you pay an invoice.</>,
         <>The <strong>trainer and venue</strong> for your course, who receive only your name and organisation for attendance.</>,
       ]} />
+      <p><strong>Certificate checks.</strong> So that employers and others can confirm a certificate is genuine, anyone who scans the QR code on a WeSkill certificate, or enters its number together with a name on it, can see the holder's name, the course, venue, dates, certificate number and whether the certificate is valid. The register cannot be browsed or searched by the public.</p>
       <p>If you choose to contact us on WhatsApp or open a map link, your use of those services is covered by WhatsApp's or Google's own privacy policies. We may disclose data where the law requires it, for example to a regulator or court.</p>
 
       <H>5. Transfers outside Kenya</H>
@@ -254,6 +255,7 @@ function PrivacyPolicy() {
       <UL items={[
         'Bookings that went ahead (paid or attended): 7 years, for accounting, tax and certificate verification.',
         'Requests that did not lead to a booking: 2 years, then they are deleted automatically.',
+        'Certificate records (name, course, venue, dates and certificate number): for as long as the certificate may need to be checked.',
         'Spam and abusive submissions: deleted when found.',
       ]} />
 
@@ -271,7 +273,7 @@ function PrivacyPolicy() {
       <p>Email {mail} to use any of these rights. We may ask you to confirm your identity, and we will reply within 30 days. If you are not satisfied with our answer, you can complain to the Office of the Data Protection Commissioner (ODPC), Kenya: <a href="https://www.odpc.go.ke" target="_blank" rel="noopener noreferrer">www.odpc.go.ke</a>.</p>
 
       <H>9. Cookies and local storage</H>
-      <p>We do not use advertising cookies. Our visit counter (Cloudflare Web Analytics) uses no cookies and no browser storage. With your consent, we use Google Analytics cookies (<code>_ga</code> and <code>_ga_*</code>, kept for up to 2 years) to count visits and see which pages are used. They are set only after you press Accept on the cookie banner; if you press Decline, none are set. Your choice is saved in your browser's local storage as <code>ws-consent</code>; clear it to see the banner again and change your mind. You can also opt out with Google's browser add-on at tools.google.com/dlpage/gaoptout. The website also saves one setting in your browser's local storage, <code>tc-theme</code>, to remember whether you chose light or dark mode. You can clear it at any time in your browser settings. Staff signing in to the booking page store their session in the browser only.</p>
+      <p>We do not use advertising cookies. Our visit counter (Cloudflare Web Analytics) uses no cookies and no browser storage. With your consent, we use Google Analytics cookies (<code>_ga</code> and <code>_ga_*</code>, kept for up to 2 years) to count visits and see which pages are used. They are set only after you press Accept on the cookie banner; if you press Decline, none are set. Your choice is saved in your browser's local storage as <code>ws-consent</code>; clear it to see the banner again and change your mind. You can also opt out with Google's browser add-on at tools.google.com/dlpage/gaoptout. The website also saves one setting in your browser's local storage, <code>tc-theme</code>, to remember whether you chose light or dark mode. You can clear it at any time in your browser settings. Staff signing in to the enquiries and certificates pages store their session in the browser only.</p>
 
       <H>10. Children</H>
       <p>Our courses are for working professionals and the website is not aimed at children. We do not knowingly collect data from anyone under 18.</p>

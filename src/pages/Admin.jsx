@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Lock, RefreshCw, LogOut, Download, MessageCircle, Mail, Phone, CalendarClock, UserRound, History, Repeat, ChevronDown } from 'lucide-react'
+import { Lock, RefreshCw, LogOut, Download, MessageCircle, Mail, Phone, CalendarClock, UserRound, History, Repeat, ChevronDown, Award } from 'lucide-react'
 import { Seo } from '../lib/seo.jsx'
 
 // Pipeline: new -> contacted -> confirmed -> invoiced -> paid -> attended  (or cancelled / lost)
@@ -104,6 +104,11 @@ export default function Admin() {
     <>
       <Seo title="Bookings admin" path="/admin" noindex description="Staff only." />
       <section className="wrap py-8">
+        {/* /certificates is a separate page (hosting/public); it reads the same sign-in */}
+        <nav className="mb-6 flex flex-wrap gap-2" aria-label="Staff pages">
+          <a href="/admin" aria-current="page" className="btn-primary btn-sm">Enquiries</a>
+          <a href="/certificates" className="btn-glass btn-sm"><Award size={16} aria-hidden="true" />Certificates</a>
+        </nav>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div><h1 className="m-0 text-2xl font-extrabold">Bookings &amp; enquiries</h1><p className="m-0 text-sm text-muted">Signed in as {me || 'staff'}</p></div>
           <div className="flex flex-wrap gap-2">
