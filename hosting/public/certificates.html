@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Certificates | WeSkill staff</title>
+<link rel="stylesheet" href="/cert/fonts.css?v=1">
+<link rel="stylesheet" href="/cert/staff.css?v=2">
+</head>
+<body>
+<form id="login">
+ <h1>Staff sign in</h1>
+ <label>Your name (shown in the enquiry history)<input id="who" autocomplete="name" required></label>
+ <label>Admin password<input type="password" id="pw" autocomplete="current-password" required></label>
+ <p class="msg" id="loginmsg" role="alert"></p>
+ <button class="main">Sign in</button>
+ <small>You sign in once for enquiries and certificates.</small>
+</form>
+<div id="app" hidden>
+<nav><b>WeSkill staff</b><a href="/admin">Enquiries</a><button type="button" id="tabmake">Make certificates</button><button type="button" id="tablist">Certificate register</button><button type="button" id="logout">Sign out</button></nav>
+<div class="wrap" id="make">
+<form id="f">
+ <h1 id="ftitle">New certificate</h1>
+ <label>Name<input name="name" autocomplete="off"></label>
+ <label>Name size<input type="range" name="size" min="28" max="66" value="54"><small>Changes only the size. Long names shrink to fit the line.</small></label>
+ <label>Course<textarea name="course" rows="3"></textarea></label>
+ <label>Course size<input type="range" name="csize" min="16" max="34" value="28"><small>Changes only the size. Long titles shrink to fit.</small></label>
+ <label class="row"><input type="checkbox" name="suffix" checked> Add the word "Course" at the end</label>
+ <label>Held at<input name="venue" value="WeSkill Training Institute – Nairobi, Kenya"></label>
+ <div class="two"><label>Start date<input type="date" name="from"></label><label>End date<input type="date" name="to"></label></div>
+ <label>Certificate number<input name="no"><small>The next free number is filled in for you.</small></label>
+ <label>Training Manager<input name="tm" value="OCHENGO VINCENT BARONGO"></label>
+ <label>Managing Director<input name="md" value="ABEL NYAOMA NYAMWEYA"></label>
+ <label>Bottom line<input name="foot" value="This certificate is valid only when it bears the WeSkill Training Institute seal · weskilltraininginstitute.education"></label>
+ <label id="batchbox">Many people at once<textarea name="batch" rows="4" placeholder="One name per line"></textarea><small>Makes one certificate per name, with the number counting up. Leave empty to use the single name above.</small></label>
+ <p class="msg" id="msg" role="alert"></p>
+ <button class="main" type="button" id="saveprint">Save and print</button>
+ <button type="button" id="saveonly">Save without printing</button>
+ <button type="button" id="fresh">Start a new certificate</button>
+ <small>Saving puts the certificate in the register, so its QR code works. In the print window choose A4, Landscape, and Save as PDF.</small>
+</form>
+<main id="pages"></main>
+</div>
+<section id="list" hidden>
+ <label>Search by name, number or course<input id="q" type="search"></label>
+ <p id="count"></p>
+ <div class="scroll"><table><thead><tr><th>Number</th><th>Name</th><th>Course</th><th>Dates</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</div>
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><p>Anyone who scans it will see "Not valid". You can restore it later.</p><label>Reason (staff only)<input id="reason" maxlength="300"></label><button value="no">Keep it valid</button> <button value="yes" class="red">Withdraw</button></form></dialog>
+<p id="noprint">Save the certificate first, then use the "Save and print" button.</p>
+<script data-cfasync="false" src="/cert/qrcode.js?v=1" defer></script>
+<script data-cfasync="false" src="/cert/staff.js?v=2" defer></script>
+</body>
+</html>
