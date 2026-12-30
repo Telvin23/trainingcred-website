@@ -29,6 +29,18 @@ export function loadCf() {
   document.body.appendChild(s)
 }
 
+// Taps on WhatsApp and phone links, on any page. Sent only when Google Analytics was accepted and loaded.
+let watching = false
+export function watchContactTaps() {
+  if (watching || typeof document === 'undefined') return
+  watching = true
+  document.addEventListener('click', (e) => {
+    const href = e.target.closest?.('a[href]')?.getAttribute('href') || ''
+    const method = href.startsWith('https://wa.me/') ? 'whatsapp' : href.startsWith('tel:') ? 'call' : ''
+    if (method && window.gtag) window.gtag('event', 'contact_click', { method, page_path: window.location.pathname })
+  }, true)
+}
+
 export function loadGa() {
   if (loaded || !SITE.gaId || typeof window === 'undefined') return
   loaded = true

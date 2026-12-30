@@ -24,12 +24,15 @@ export const topicSlug = (t) => String(t).toLowerCase().replace(/&/g, 'and').rep
 const hash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h }
 const topicPhoto = (topic, slug) => { const list = BY_TOPIC[topicSlug(topic)]; return list ? list[hash(slug) % list.length] : null }
 
+// every course can be taken in Nairobi
+const withNairobi = (cities) => (cities.includes('nairobi') ? cities : [...cities, 'nairobi'])
+
 const C = (slug, title, category, summary, outcomes, audience, modules, opts = {}) => ({
   slug, title, category, summary, outcomes, audience,
   modules: modules.map(([t, d]) => ({ title: t, text: d })),
   durations: opts.durations || [5, 10],
   popular: !!opts.popular,
-  classroomCities: opts.cities || ['nairobi', 'kigali', 'dubai'],
+  classroomCities: withNairobi(opts.cities || ['nairobi', 'kigali', 'dubai']),
   firstClassroom: opts.first || null,
 })
 
@@ -376,6 +379,9 @@ export const feeFor = (city) => usd(city ? (CITY_FEES[city] || CITY_FEES.nairobi
 
 function sessionsFor(course, idx, sparse = false) {
   const out = []
+  // every second classroom date is in Nairobi (our office); the other dates rotate through the course's other cities
+  const away = course.classroomCities.filter((c) => c !== 'nairobi')
+  const every = sparse ? 6 : 3
   if (course.firstClassroom) out.push({ format: 'classroom', city: course.classroomCities[0], start: course.firstClassroom })
   MONDAYS.forEach((mon, w) => {
     const start = iso(mon)
@@ -383,8 +389,9 @@ function sessionsFor(course, idx, sparse = false) {
     // live online roughly every second week (imported courses: every fourth)
     if ((w + idx) % (sparse ? 4 : 2) === 0) out.push({ format: 'online', city: null, start })
     // classroom roughly every third week, rotating cities (imported courses: every sixth)
-    if ((w + idx) % (sparse ? 6 : 3) === 1) {
-      const city = course.classroomCities[(w + idx) % course.classroomCities.length]
+    if ((w + idx) % every === 1) {
+      const turn = Math.floor((w + idx) / every)
+      const city = turn % 2 === 0 || !away.length ? 'nairobi' : away[Math.floor(turn / 2) % away.length]
       out.push({ format: 'classroom', city, start })
     }
   })
@@ -425,7 +432,7 @@ const IMPORTED = TC.courses.map(([slug, title, category, t, long]) => {
   return {
     slug, title, category, summary: '', topic: TC.topics[t], outcomes: [], audience: [], modules: [],
     durations: long ? [10] : [5, 10], popular: false, imported: true,
-    classroomCities: [KE_CITIES[h % 4], INT_CITIES[(h >>> 3) % 8], INT_CITIES[(h >>> 7) % 8]].filter((c, i, a) => a.indexOf(c) === i),
+    classroomCities: withNairobi([KE_CITIES[h % 4], INT_CITIES[(h >>> 3) % 8], INT_CITIES[(h >>> 7) % 8]].filter((c, i, a) => a.indexOf(c) === i)),
     firstClassroom: null,
   }
 })

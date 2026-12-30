@@ -7,7 +7,7 @@ import { TOPICS } from '../data/topics.js'
 import { COURSES } from '../data/courses.js'
 import { Icon } from './Bits.jsx'
 import LogoMark from './LogoMark.jsx'
-import { gaEnabled, getConsent, setConsent, loadGa, loadCf } from '../lib/analytics.js'
+import { gaEnabled, getConsent, setConsent, loadGa, loadCf, watchContactTaps } from '../lib/analytics.js'
 
 export const FORMAT_ICON = { classroom: Building2, online: Monitor, masterclass: Mic, webinar: Video, 'in-house': Users, pathways: Route }
 export const formatLink = (slug) => (slug === 'in-house' || slug === 'pathways' ? '/for-teams' : `/courses?format=${slug}`)
@@ -318,6 +318,7 @@ export function ConsentBanner() {
   useEffect(() => {
     loadCf() // cookieless visit counter - runs for everyone, no consent needed
     if (!gaEnabled()) return
+    watchContactTaps()
     const c = getConsent()
     if (c === 'yes') loadGa()
     else if (c !== 'no') setShow(true)
