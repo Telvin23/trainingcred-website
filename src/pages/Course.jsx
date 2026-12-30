@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Download, MessageCircle, Clock, Award, Globe, CalendarDays, Monitor, Building2, Users, ArrowUpRight, Check, Phone } from 'lucide-react'
+import { Download, MessageCircle, Clock, Award, BadgeCheck, BookOpen, Briefcase, ClipboardList, Presentation, UserRound, Wrench, Globe, CalendarDays, Monitor, Building2, Users, ArrowUpRight, Check, Phone } from 'lucide-react'
 import { Seo, crumbsLd, faqLd } from '../lib/seo.jsx'
 import { courseBySlug, COURSES, feeFor } from '../data/courses.js'
 import { categoryBySlug, cityBySlug } from '../data/catalog.js'
@@ -10,12 +10,26 @@ import { Crumbs, SectionHead } from '../components/Layout.jsx'
 import { CheckItem, CourseGrid, FaqList, CourseCover } from '../components/Bits.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
 import NotFound from './NotFound.jsx'
-import { useCourseDetail, detailScript } from '../lib/courseDetail.js'
+import { useCourseDetail, detailScript, moduleTopics, areSkills, tidySkill, audienceNotes } from '../lib/courseDetail.js'
+import { BENEFITS } from '../data/benefits.js'
 
 const COURSE_FAQS = [
   { q: 'What is the difference between the 5-day and 10-day options?', a: 'The 10-day option adds a second week of applied work: deeper case studies and a practical assignment you complete with trainer feedback.' },
   ...GENERAL_FAQS.slice(0, 4),
 ]
+
+const METHODS = [
+  [Presentation, 'Trainer-led sessions', 'Short explanations with time for questions.'],
+  [ClipboardList, 'Practical exercises', 'You practise each method during the course.'],
+  [BookOpen, 'Case studies', 'Real situations to analyse and discuss.'],
+  [Users, 'Group work', 'You compare approaches with other participants.'],
+  [Briefcase, 'Your own work', 'Bring a problem from your job and work on it.'],
+  [Check, 'Action plan', 'You leave with next steps for your workplace.'],
+]
+
+function Benefits({ icon: I, title, items }) {
+  return <div className="card p-6"><h3 className="m-0 mb-4 flex items-center gap-2.5 text-lg font-extrabold"><I size={20} className="flex-none text-brand" aria-hidden="true" />{title}</h3><ul className="m-0 flex list-none flex-col gap-3 p-0">{items.map((o) => <CheckItem key={o}>{o}</CheckItem>)}</ul></div>
+}
 
 export default function Course() {
   const { slug } = useParams()
@@ -65,7 +79,16 @@ export default function Course() {
     })),
   }
 
-  const tabs = [['dates', 'Dates & fees'], ['overview', 'Overview'], ['curriculum', 'Curriculum'], ['faqs', 'FAQs']]
+  const tabs = [['dates', 'Dates & fees'], ['overview', 'Overview'], ['benefits', 'Benefits'], ['curriculum', 'Curriculum'], ['certificate', 'Certificate'], ['faqs', 'FAQs']]
+  const why = BENEFITS[course.category]
+  const org = detail?.orgBenefits || why?.org || []
+  const personal = detail?.personalBenefits || why?.me || []
+  const tools = detail?.tools || why?.tools || []
+  const skills = areSkills(course.outcomes)
+  const notes = audienceNotes(detail?.audienceIntro)
+  const mods = course.modules
+  const goals = course.outcomes.length ? course.outcomes : mods.map((m) => m.title) // a few courses came without objectives
+  const days = course.durations.join(' or ')
 
   return (
     <>
@@ -130,6 +153,10 @@ export default function Course() {
               <p className="m-0 text-[15px]"><strong>Booking 5 or more people?</strong> <span className="text-muted">Request a private session on your dates and in your city.</span></p>
               <Link to={`/for-teams?topic=${encodeURIComponent(course.title)}#quote`} className="btn-amber btn-sm">Team quote</Link>
             </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <a href={waLink(`Hello WeSkill, I would like to ask about the classroom course "${course.title}".`)} target="_blank" rel="noopener noreferrer" className="btn-glass"><Building2 size={17} aria-hidden="true" />Ask about the classroom course</a>
+              <a href={waLink(`Hello WeSkill, I would like to ask about the live online course "${course.title}".`)} target="_blank" rel="noopener noreferrer" className="btn-glass"><Monitor size={17} aria-hidden="true" />Ask about the online course</a>
+            </div>
           </section>
 
           <section id="overview" className="mt-16 scroll-mt-40">
@@ -137,6 +164,7 @@ export default function Course() {
             {detail?.lede
               ? <p className="mt-3 text-[16.5px] leading-[1.75] text-muted">{detail.lede}</p>
               : <p className="mt-3 text-[16.5px] leading-[1.75] text-muted">{loading ? 'Loading the course outline...' : `${course.summary} The course is practical throughout: short inputs, worked examples, group exercises and tools participants take back to their work.`}</p>}
+            {mods.length > 2 && <p className="mt-3 text-[16.5px] leading-[1.75] text-muted">Over {days} days you work through {mods.length} modules, from {mods[0].title} to {mods[mods.length - 1].title}. Join in a classroom or live online.</p>}
             {detail && (detail.level || detail.hours) && (
               <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold">
                 {detail.level && <span className="chip border border-line bg-surface text-fg">Level: {detail.level}</span>}
@@ -145,30 +173,59 @@ export default function Course() {
               </div>
             )}
             <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <div className="card p-6"><h3 className="m-0 mb-4 text-lg font-extrabold">You will be able to</h3><ul className="m-0 flex list-none flex-col gap-3 p-0">{course.outcomes.map((o) => <CheckItem key={o}>{o}</CheckItem>)}</ul></div>
               <div className="flex flex-col gap-5">
-                <div className="card p-6"><h3 className="m-0 mb-4 text-lg font-extrabold">Who should attend</h3>
-                  {detail?.audienceIntro && <p className="m-0 mb-3 text-[14.5px] leading-relaxed text-muted">{detail.audienceIntro}</p>}
-                  <div className="flex flex-wrap gap-2">{course.audience.map((a) => <span key={a} className="chip bg-surface-2 text-fg">{a}</span>)}</div></div>
+              <div className="card p-6"><h3 className="m-0 mb-4 text-lg font-extrabold">{!course.outcomes.length ? 'Course objectives: what you will cover' : skills ? 'Course objectives: skills you will build' : 'Course objectives: you will be able to'}</h3><ul className="m-0 flex list-none flex-col gap-3 p-0">{goals.map((o) => <CheckItem key={o}>{skills ? tidySkill(o) : o}</CheckItem>)}{!goals.length && <CheckItem>{course.topic || cat.name}</CheckItem>}</ul></div>
                 <dl className="card m-0 grid grid-cols-2 gap-4 p-6 text-[14.5px]">
                   {[[Globe, 'Language', 'English'], [CalendarDays, 'Daily hours', SITE.trainingHours], [Users, 'Class size', 'Small groups'], [Award, 'Certificate', 'On completion']].map(([I, k, v]) => (
                     <div key={k} className="flex gap-2.5"><I size={18} className="mt-0.5 flex-none text-brand" aria-hidden="true" /><div><dt className="text-[12.5px] text-faint">{k}</dt><dd className="m-0 font-bold">{v}</dd></div></div>
                   ))}
                 </dl>
               </div>
+              <div className="flex flex-col gap-5">
+                <div className="card p-6"><h3 className="m-0 mb-4 text-lg font-extrabold">Who should attend</h3>
+                  {notes.intro && <p className="m-0 mb-3 text-[14.5px] leading-relaxed text-muted">{notes.intro}</p>}
+                  {notes.roles.length > 0
+                    ? <ul className="m-0 flex list-none flex-col gap-3 p-0">{notes.roles.map((a) => <CheckItem key={a}>{a}</CheckItem>)}</ul>
+                    : <div className="flex flex-wrap gap-2">{(course.audience.length ? course.audience : notes.intro ? [] : [`Professionals working in ${cat.name.toLowerCase()}`]).map((a) => <span key={a} className="chip bg-surface-2 text-fg">{a}</span>)}</div>}</div>
+              </div>
             </div>
+          </section>
+
+          <section id="benefits" className="mt-16 scroll-mt-40">
+            <h2 className="h2 m-0 mb-6 !text-[28px]">Why take this course</h2>
+            <div className="grid gap-5 md:grid-cols-2">
+              <Benefits icon={Building2} title="For your organisation" items={org} />
+              <Benefits icon={UserRound} title="For you" items={personal} />
+            </div>
+            <h3 className="m-0 mb-4 mt-10 text-xl font-extrabold">How you will learn</h3>
+            <ul className="m-0 grid list-none gap-x-8 gap-y-5 p-0 sm:grid-cols-2">
+              {METHODS.map(([I, t, d]) => <li key={t} className="flex gap-3"><I size={20} className="mt-0.5 flex-none text-brand" aria-hidden="true" /><div><div className="text-[15.5px] font-bold">{t}</div><div className="text-[14.5px] text-muted">{d}</div></div></li>)}
+            </ul>
+            {tools.length > 0 && <p className="m-0 mt-6 flex flex-wrap items-center gap-2 text-[14.5px]"><span className="inline-flex items-center gap-2 font-bold"><Wrench size={17} className="text-brand" aria-hidden="true" />Used in the exercises:</span>{tools.map((t) => <span key={t} className="chip bg-surface-2 text-fg">{t}</span>)}</p>}
           </section>
 
           <section id="curriculum" className="mt-16 scroll-mt-40">
             <h2 className="h2 m-0 mb-6 !text-[28px]">Curriculum</h2>
             <ol className="relative m-0 flex list-none flex-col gap-3 p-0">
-              {course.modules.map((m, n) => (
+              {mods.map((m, n) => { const topics = moduleTopics(m.text); return (
                 <li key={m.title} className="card flex gap-4 !rounded-2xl p-5">
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-soft text-sm font-extrabold text-brand">{String(n + 1).padStart(2, '0')}</span>
-                  <div className="self-center"><h3 className="m-0 text-[16px] font-bold">{m.title}</h3>{m.text && <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-muted">{m.text}</p>}</div>
+                  <div className="min-w-0 flex-1 self-center"><h3 className="m-0 text-[16px] font-bold"><span className="sr-only">Module {n + 1}: </span>{m.title}</h3>
+                    {topics.length > 0
+                      ? <ul className="m-0 mt-2 list-disc space-y-1 pl-[18px] text-[14.5px] leading-relaxed text-muted">{topics.map((t) => <li key={t}>{t}</li>)}</ul>
+                      : m.text && <p className="m-0 mt-1 text-[14.5px] leading-relaxed text-muted">{m.text}</p>}</div>
                 </li>
-              ))}
+              ) })}
             </ol>
+            {!mods.length && !loading && <p className="m-0 text-[15px] text-muted">Ask an advisor for the full outline of this course. <Link to="/contact">Contact us</Link>.</p>}
+          </section>
+
+          <section id="certificate" className="mt-16 scroll-mt-40">
+            <div className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-start">
+              <BadgeCheck size={34} className="flex-none text-accent" aria-hidden="true" />
+              <div><h2 className="m-0 text-[22px] font-extrabold">Certificate</h2>
+                <p className="m-0 mt-2 text-[15px] leading-relaxed text-muted">When you finish the course you receive a WeSkill certificate of completion in {course.title}. It has its own number and a QR code, so an employer can check that it is genuine.</p></div>
+            </div>
           </section>
 
           {detail?.prerequisites && (

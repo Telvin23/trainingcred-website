@@ -34,11 +34,25 @@ export function useCourseDetail(course) {
     loading: false,
     course: Object.assign(Object.create(Object.getPrototypeOf(course)), course, {
       summary: current.summary,
-      outcomes: current.outcomes,
-      audience: current.audience,
+      outcomes: current.outcomes.filter(Boolean),
+      audience: current.audience.filter((a) => a && a !== 'Anyone'),
       modules: current.modules.map((t) => (typeof t === 'string' ? { title: t, text: '' } : { title: t.title, text: t.text || '' })),
     }),
   }
+}
+
+// Module text written as "topic; topic; topic." is shown as a list.
+export const moduleTopics = (text) => {
+  const list = String(text || '').split(';').map((t) => t.trim().replace(/\.$/, '')).filter(Boolean)
+  return list.length > 1 ? list : []
+}
+// "Contract Risk Allocation" is a skill; "Assess the risk in a contract" is something you can do. The heading differs.
+export const areSkills = (list) => list.length > 0 && list.filter((o) => !/\s[a-z]/.test(o)).length > list.length / 2
+export const tidySkill = (s) => s.replace(/(\s)(And|Of|For|In|To|With|The|On|By|From)(?=\s)/g, (m, a, w) => a + w.toLowerCase())
+// Long audience notes list one role per sentence: first sentence = introduction, the rest = the list.
+export const audienceNotes = (text) => {
+  const s = String(text || '').replace(/([a-z0-9)]\.)\s+(?=[A-Z])/g, '$1\n').split('\n').map((t) => t.trim()).filter(Boolean)
+  return s.length >= 5 ? { intro: s[0], roles: s.slice(1).map((t) => t.replace(/\.$/, '')) } : { intro: String(text || ''), roles: [] }
 }
 
 export const detailScript = (slug, data) => JSON.stringify(data).replace(/</g, '\\u003c')
