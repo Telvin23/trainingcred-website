@@ -24,7 +24,15 @@ function ScrollToTop() {
 
 export default function App() {
   const { pathname } = useLocation()
-  const admin = pathname.startsWith('/admin')
+  // Staff page: white like /certificates, without the public menu and footer
+  if (pathname.startsWith('/admin')) {
+    return (
+      <div className="staff">
+        <ScrollToTop />
+        <main id="main"><Routes><Route path="/admin" element={<Admin />} /><Route path="*" element={<NotFound />} /></Routes></main>
+      </div>
+    )
+  }
   return (
     <>
       <ScrollToTop />
@@ -49,13 +57,12 @@ export default function App() {
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
           <Route path="/photo-credits" element={<PhotoCredits />} />
-          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-      {!admin && <WhatsAppFab />}
-      {!admin && <ConsentBanner />}
+      <WhatsAppFab />
+      <ConsentBanner />
     </>
   )
 }

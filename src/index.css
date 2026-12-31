@@ -155,3 +155,24 @@
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
+
+/* Staff page (/admin): the same white look as /certificates (hosting/public/cert/staff.css) */
+html:has(.staff) { background: #e2e5ea; }
+.staff {
+  color-scheme: light;
+  --bg: #e2e5ea; --bg-2: #e2e5ea; --fg: #1e293b; --muted: #475569; --faint: #526073;
+  --line: #dde2ea; --line-strong: #b6bfcc; --surface: #fff; --surface-2: #f1f4f8; --solid: #fff;
+  --brand: #1f2f5c; --brand-soft: #e6eaf5; --accent: #8a4b08; --accent-soft: #fdf0d5;
+  --glass-shadow: none; --ring: #d99a1c;
+  min-height: 100vh; background: var(--bg); color: var(--fg); font-family: system-ui, Arial, sans-serif;
+}
+.staff .btn-primary, .staff .btn-glass { border-radius: 6px; border: 1px solid #1f2f5c; box-shadow: none; }
+.staff .btn-primary, .staff .btn-primary:hover { background: #1f2f5c; color: #fff; }
+.staff .btn-glass, .staff .btn-glass:hover { background: #fff; color: #1f2f5c; }
+.staff .btn-glass:hover { background: #e6eaf5; }
+.staff .input { border-radius: 6px; background: #fff; }
+.staff .glass-strong { background: #fff; border-radius: 10px; }
+.staff-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 24px; background: #14224a; color: #fff; }
+.staff-bar b { margin-right: auto; }
+.staff-bar a, .staff-bar button { padding: 9px 14px; border: 1px solid #8fa0c9; border-radius: 6px; background: none; color: #fff; font: 600 14px system-ui, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+.staff-bar a[aria-current] { background: #fff; color: #14224a; }

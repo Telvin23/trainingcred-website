@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Lock, RefreshCw, LogOut, Download, MessageCircle, Mail, Phone, CalendarClock, UserRound, History, Repeat, ChevronDown, Award } from 'lucide-react'
+import { Lock, RefreshCw, Download, MessageCircle, Mail, Phone, CalendarClock, UserRound, History, Repeat, ChevronDown } from 'lucide-react'
 import { Seo } from '../lib/seo.jsx'
 
 // Pipeline: new -> contacted -> confirmed -> invoiced -> paid -> attended  (or cancelled / lost)
 const STATUSES = ['new', 'contacted', 'confirmed', 'invoiced', 'paid', 'attended', 'cancelled', 'lost']
 const OPEN = new Set(['new', 'contacted', 'confirmed', 'invoiced'])
 const TYPES = { booking: 'Seat booking', team: 'Team quote', brochure: 'Brochure', contact: 'Contact', advisory: 'Advisory' }
-const TONE = { new: 'bg-amber/20 text-accent', contacted: 'bg-sky-500/15 text-sky-300', confirmed: 'bg-brand-soft text-brand', invoiced: 'bg-indigo-500/15 text-indigo-300', paid: 'bg-emerald-500/15 text-emerald-300', attended: 'bg-emerald-500/25 text-emerald-200', cancelled: 'bg-surface-2 text-faint', lost: 'bg-surface-2 text-faint' }
+const TONE = { new: 'bg-amber/20 text-accent', contacted: 'bg-sky-100 text-sky-800', confirmed: 'bg-brand-soft text-brand', invoiced: 'bg-indigo-100 text-indigo-800', paid: 'bg-emerald-100 text-emerald-800', attended: 'bg-emerald-200 text-emerald-900', cancelled: 'bg-surface-2 text-faint', lost: 'bg-surface-2 text-faint' }
 
 const todayKE = () => new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10)
 // n days ahead in Nairobi time, moved off weekends to Monday
@@ -91,7 +91,7 @@ export default function Admin() {
             <div className="flex items-center gap-2 text-lg font-extrabold"><Lock size={20} aria-hidden="true" />Staff sign in</div>
             <label className="field">Your name (shown in the history)<input className="input" name="me" defaultValue={me} required autoComplete="name" /></label>
             <label className="field">Admin password<input className="input" type="password" name="pw" required autoComplete="current-password" /></label>
-            {err && <p className="m-0 text-sm font-semibold text-red-400" role="alert">{err}</p>}
+            {err && <p className="m-0 text-sm font-semibold text-red-700" role="alert">{err}</p>}
             <button className="btn-primary" disabled={busy}>{busy ? 'Checking...' : 'Sign in'}</button>
           </form>
         </section>
@@ -103,24 +103,25 @@ export default function Admin() {
   return (
     <>
       <Seo title="Bookings admin" path="/admin" noindex description="Staff only." />
-      <section className="wrap py-8">
-        {/* /certificates is a separate page (hosting/public); it reads the same sign-in */}
-        <nav className="mb-6 flex flex-wrap gap-2" aria-label="Staff pages">
-          <a href="/admin" aria-current="page" className="btn-primary btn-sm">Enquiries</a>
-          <a href="/certificates" className="btn-glass btn-sm"><Award size={16} aria-hidden="true" />Certificates</a>
-        </nav>
+      {/* /certificates is a separate page (hosting/public); it reads the same sign-in and has the same bar */}
+      <nav className="staff-bar" aria-label="Staff pages">
+        <b>WeSkill staff</b>
+        <a href="/admin" aria-current="page">Enquiries</a>
+        <a href="/certificates">Certificates</a>
+        <button type="button" onClick={() => { store.set('tc_admin', ''); setRows(null); setPw('') }}>Sign out</button>
+      </nav>
+      <section className="wrap py-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div><h1 className="m-0 text-2xl font-extrabold">Bookings &amp; enquiries</h1><p className="m-0 text-sm text-muted">Signed in as {me || 'staff'}</p></div>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => load(pw)} className="btn-glass btn-sm"><RefreshCw size={16} aria-hidden="true" />Refresh</button>
             <button type="button" onClick={csv} className="btn-glass btn-sm"><Download size={16} aria-hidden="true" />Export CSV</button>
-            <button type="button" onClick={() => { store.set('tc_admin', ''); setRows(null); setPw('') }} className="btn-glass btn-sm"><LogOut size={16} aria-hidden="true" />Sign out</button>
           </div>
         </div>
 
         <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6" role="tablist" aria-label="Views">
           {Object.entries(views).map(([k, [label]]) => (
-            <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={`card !rounded-2xl p-3 text-left transition ${view === k ? '!border-[#F59E0B] bg-brand-soft' : ''}`}>
+            <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={`card !rounded-[10px] p-3 text-left transition ${view === k ? '!border-[#1f2f5c] shadow-[inset_0_0_0_1px_#1f2f5c]' : ''}`}>
               <div className={`text-2xl font-extrabold ${k === 'due' && count('due') ? 'text-accent' : ''}`}>{count(k)}</div><div className="text-sm text-muted">{label}</div>
             </button>
           ))}
@@ -129,7 +130,7 @@ export default function Admin() {
           <input className="input !w-auto flex-1" placeholder="Search name, course, organisation, ref..." value={q} onChange={(e) => setQ(e.target.value)} />
           <select className="input !w-auto" value={type} onChange={(e) => setType(e.target.value)}><option value="">All types</option>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         </div>
-        {err && <p className="text-sm font-semibold text-red-400" role="alert">{err}</p>}
+        {err && <p className="text-sm font-semibold text-red-700" role="alert">{err}</p>}
 
         <div className="flex flex-col gap-2">
           {shown.map((r) => <Row key={r.id} r={r} open={open === r.id} toggle={() => setOpen(open === r.id ? null : r.id)} save={save} me={me} due={isDue(r)} today={today} />)}
@@ -149,7 +150,7 @@ function Row({ r, open, toggle, save, me, due, today }) {
   const fu = r.follow_up_on ? String(r.follow_up_on).slice(0, 10) : ''
   const history = Array.isArray(r.history) ? r.history : []
   return (
-    <div className={`card !rounded-2xl ${due ? '!border-amber/50' : ''}`}>
+    <div className={`card !rounded-[10px] ${due ? '!border-amber/50' : ''}`}>
       <button type="button" onClick={toggle} aria-expanded={open} className="grid w-full grid-cols-1 gap-2 p-4 text-left sm:grid-cols-[150px_1.2fr_1.4fr_auto] sm:items-center sm:gap-4">
         <div className="text-[13px] text-muted">{new Date(r.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}<div className="text-xs text-faint">{r.ref}</div></div>
         <div><div className="flex flex-wrap items-center gap-2 font-bold">{r.name}{r.earlier > 0 && <span className="chip bg-surface-2 !py-0.5 text-[11px] text-muted"><Repeat size={11} aria-hidden="true" />Returning ({r.earlier})</span>}</div><div className="text-[13px] text-muted">{r.organisation || r.email}</div></div>
